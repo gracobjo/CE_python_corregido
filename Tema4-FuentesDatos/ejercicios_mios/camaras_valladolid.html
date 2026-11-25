@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_87a5994ba661aaa984dc865413c0a3c8 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+<div style="position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9999;
+     background:white;padding:8px 16px;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.3);
+     font-family:sans-serif;font-size:14px;">
+     📷 Cámaras de tráfico de Valladolid (Ayuntamiento) · 32 cámaras
+</div>
+    
+            <div class="folium-map" id="map_87a5994ba661aaa984dc865413c0a3c8" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_87a5994ba661aaa984dc865413c0a3c8 = L.map(
+                "map_87a5994ba661aaa984dc865413c0a3c8",
+                {
+                    center: [41.64175768605062, -4.72973738483008],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_eac5071d9ef002d69416d885960bbb7c = L.tileLayer(
+                "https://tile.openstreetmap.de/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_eac5071d9ef002d69416d885960bbb7c.addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var marker_32a97d74931d8a0c65b808819a6bad77 = L.marker(
+                [41.617564889775814, -4.726910338341346],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_00066ee723b5929ab0abf8475777b090 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d2aa230bb18cd502a7f3bdf6a181d0dc = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_fe5a04528add2d9012e18a5b8fd5d390 = $(`<div id="html_fe5a04528add2d9012e18a5b8fd5d390" style="width: 100.0%; height: 100.0%;">     <b>CAM19 – Avda. Zamora - Ctra. Madrid</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara19.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_d2aa230bb18cd502a7f3bdf6a181d0dc.setContent(html_fe5a04528add2d9012e18a5b8fd5d390);
+            
+        
+
+        marker_32a97d74931d8a0c65b808819a6bad77.bindPopup(popup_d2aa230bb18cd502a7f3bdf6a181d0dc)
+        ;
+
+        
+    
+    
+            marker_32a97d74931d8a0c65b808819a6bad77.bindTooltip(
+                `<div>
+                     CAM19 · Avda. Zamora - Ctra. Madrid
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_32a97d74931d8a0c65b808819a6bad77.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_32a97d74931d8a0c65b808819a6bad77.setIcon(icon_00066ee723b5929ab0abf8475777b090);
+            
+    
+            var marker_2d42459672ad6a8d0b453cd43398b5ea = L.marker(
+                [41.62081988858696, -4.717039827524038],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_80eb9a96e94330404f2d8edeb06537d0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1a2e473aa888ff94bdd68cb8d40aedba = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_f45a3ff2710ee5a787d2b0fcc8933b2a = $(`<div id="html_f45a3ff2710ee5a787d2b0fcc8933b2a" style="width: 100.0%; height: 100.0%;">     <b>CAM18 – VA20 - Ctra. Segovia</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara18.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_1a2e473aa888ff94bdd68cb8d40aedba.setContent(html_f45a3ff2710ee5a787d2b0fcc8933b2a);
+            
+        
+
+        marker_2d42459672ad6a8d0b453cd43398b5ea.bindPopup(popup_1a2e473aa888ff94bdd68cb8d40aedba)
+        ;
+
+        
+    
+    
+            marker_2d42459672ad6a8d0b453cd43398b5ea.bindTooltip(
+                `<div>
+                     CAM18 · VA20 - Ctra. Segovia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2d42459672ad6a8d0b453cd43398b5ea.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2d42459672ad6a8d0b453cd43398b5ea.setIcon(icon_80eb9a96e94330404f2d8edeb06537d0);
+            
+    
+            var marker_d786e311883af4bc60fed251d86c8f35 = L.marker(
+                [41.632476953294834, -4.703328400540865],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_fbd4c8d772b43b3a218b664eb8ac3a07 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a1c3aa07add4c0a91c7f0f23a1d86de6 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_4dadaa67116b079aa246952795714f7d = $(`<div id="html_4dadaa67116b079aa246952795714f7d" style="width: 100.0%; height: 100.0%;">     <b>CAM17 – VA20 - Ctra. Soria</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara17.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_a1c3aa07add4c0a91c7f0f23a1d86de6.setContent(html_4dadaa67116b079aa246952795714f7d);
+            
+        
+
+        marker_d786e311883af4bc60fed251d86c8f35.bindPopup(popup_a1c3aa07add4c0a91c7f0f23a1d86de6)
+        ;
+
+        
+    
+    
+            marker_d786e311883af4bc60fed251d86c8f35.bindTooltip(
+                `<div>
+                     CAM17 · VA20 - Ctra. Soria
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d786e311883af4bc60fed251d86c8f35.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d786e311883af4bc60fed251d86c8f35.setIcon(icon_fbd4c8d772b43b3a218b664eb8ac3a07);
+            
+    
+            var marker_b588962013c71aa827dc88b48f5923ce = L.marker(
+                [41.64219384629755, -4.7120616568509615],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_7d0b1b60cda09fc8d5d86df10661e906 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1096d6bf6aac949a3e4f6cb91c7a05b3 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_b6a82d79a9448341e983f746e18cceea = $(`<div id="html_b6a82d79a9448341e983f746e18cceea" style="width: 100.0%; height: 100.0%;">     <b>CAM16 – Paseo San Isidro - Paseo de Juan Carlos I</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara16.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_1096d6bf6aac949a3e4f6cb91c7a05b3.setContent(html_b6a82d79a9448341e983f746e18cceea);
+            
+        
+
+        marker_b588962013c71aa827dc88b48f5923ce.bindPopup(popup_1096d6bf6aac949a3e4f6cb91c7a05b3)
+        ;
+
+        
+    
+    
+            marker_b588962013c71aa827dc88b48f5923ce.bindTooltip(
+                `<div>
+                     CAM16 · Paseo San Isidro - Paseo de Juan Carlos I
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_b588962013c71aa827dc88b48f5923ce.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b588962013c71aa827dc88b48f5923ce.setIcon(icon_7d0b1b60cda09fc8d5d86df10661e906);
+            
+    
+            var marker_cfb875941f2dac246b455509d7738b3b = L.marker(
+                [41.670206077445656, -4.706418299579327],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_848911c0a4e3be7a1294df9b7c3366ec = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_89c3d72d45704235dc2fdeb94096698f = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_04ab90958836077ae41d9a532eb438c3 = $(`<div id="html_04ab90958836077ae41d9a532eb438c3" style="width: 100.0%; height: 100.0%;">     <b>CAM15 – VA20 - Avda. Santander</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara15.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_89c3d72d45704235dc2fdeb94096698f.setContent(html_04ab90958836077ae41d9a532eb438c3);
+            
+        
+
+        marker_cfb875941f2dac246b455509d7738b3b.bindPopup(popup_89c3d72d45704235dc2fdeb94096698f)
+        ;
+
+        
+    
+    
+            marker_cfb875941f2dac246b455509d7738b3b.bindTooltip(
+                `<div>
+                     CAM15 · VA20 - Avda. Santander
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_cfb875941f2dac246b455509d7738b3b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cfb875941f2dac246b455509d7738b3b.setIcon(icon_848911c0a4e3be7a1294df9b7c3366ec);
+            
+    
+            var marker_fc5de4a9c1217615df35b803c1e166ea = L.marker(
+                [41.6772291783288, -4.72165321844952],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_fe1f014ebd96c1dce19cb58afbfb5c19 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e3bcb7d35d7f38c50c27b4325b5d07ee = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_f34c04514f36142bde96c481ad184953 = $(`<div id="html_f34c04514f36142bde96c481ad184953" style="width: 100.0%; height: 100.0%;">     <b>CAM14 – Enlace A62 - VA20</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara14.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_e3bcb7d35d7f38c50c27b4325b5d07ee.setContent(html_f34c04514f36142bde96c481ad184953);
+            
+        
+
+        marker_fc5de4a9c1217615df35b803c1e166ea.bindPopup(popup_e3bcb7d35d7f38c50c27b4325b5d07ee)
+        ;
+
+        
+    
+    
+            marker_fc5de4a9c1217615df35b803c1e166ea.bindTooltip(
+                `<div>
+                     CAM14 · Enlace A62 - VA20
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_fc5de4a9c1217615df35b803c1e166ea.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_fc5de4a9c1217615df35b803c1e166ea.setIcon(icon_fe1f014ebd96c1dce19cb58afbfb5c19);
+            
+    
+            var marker_b2af1c3dee414b4d8251b2b8bbc0b5ce = L.marker(
+                [41.637656089334236, -4.738218510516827],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_4b3a6e2dcdf4a4e0bf7db964323583e3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_375d8242fe6b502db26fd80256d441d8 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_08ca1fba8fed19dd7121c14c063dd6c5 = $(`<div id="html_08ca1fba8fed19dd7121c14c063dd6c5" style="width: 100.0%; height: 100.0%;">     <b>CAM13 – Paseo Zorrilla - c/Hipica</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara13.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_375d8242fe6b502db26fd80256d441d8.setContent(html_08ca1fba8fed19dd7121c14c063dd6c5);
+            
+        
+
+        marker_b2af1c3dee414b4d8251b2b8bbc0b5ce.bindPopup(popup_375d8242fe6b502db26fd80256d441d8)
+        ;
+
+        
+    
+    
+            marker_b2af1c3dee414b4d8251b2b8bbc0b5ce.bindTooltip(
+                `<div>
+                     CAM13 · Paseo Zorrilla - c/Hipica
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_b2af1c3dee414b4d8251b2b8bbc0b5ce.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b2af1c3dee414b4d8251b2b8bbc0b5ce.setIcon(icon_4b3a6e2dcdf4a4e0bf7db964323583e3);
+            
+    
+            var marker_d1af9fee90cee7d53de0900b4d8d059b = L.marker(
+                [41.63060091949728, -4.740686138221154],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_232f00ec6474b9c6a15bb3a5757d9ac9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a4cc31240891b7777a4278871bce5195 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_a67a52799fb9675ee4c05d4a86cd471c = $(`<div id="html_a67a52799fb9675ee4c05d4a86cd471c" style="width: 100.0%; height: 100.0%;">     <b>CAM12 – Paseo Zorrilla - c/ Daniel del Olmo</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara12.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_a4cc31240891b7777a4278871bce5195.setContent(html_a67a52799fb9675ee4c05d4a86cd471c);
+            
+        
+
+        marker_d1af9fee90cee7d53de0900b4d8d059b.bindPopup(popup_a4cc31240891b7777a4278871bce5195)
+        ;
+
+        
+    
+    
+            marker_d1af9fee90cee7d53de0900b4d8d059b.bindTooltip(
+                `<div>
+                     CAM12 · Paseo Zorrilla - c/ Daniel del Olmo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d1af9fee90cee7d53de0900b4d8d059b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d1af9fee90cee7d53de0900b4d8d059b.setIcon(icon_232f00ec6474b9c6a15bb3a5757d9ac9);
+            
+    
+            var marker_626fbc8d65025a192d95d355ce7728d0 = L.marker(
+                [41.6351386764606, -4.728991728665866],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_172c47b4346c866b70a1683c06927520 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3e110104078b435c44c72f751496b822 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_128e393306cae5172cf27acca48e79f3 = $(`<div id="html_128e393306cae5172cf27acca48e79f3" style="width: 100.0%; height: 100.0%;">     <b>CAM11 – Paseo del Arco de Ladrillo - c/ Gral. Shelly</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara11.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_3e110104078b435c44c72f751496b822.setContent(html_128e393306cae5172cf27acca48e79f3);
+            
+        
+
+        marker_626fbc8d65025a192d95d355ce7728d0.bindPopup(popup_3e110104078b435c44c72f751496b822)
+        ;
+
+        
+    
+    
+            marker_626fbc8d65025a192d95d355ce7728d0.bindTooltip(
+                `<div>
+                     CAM11 · Paseo del Arco de Ladrillo - c/ Gral. Shelly
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_626fbc8d65025a192d95d355ce7728d0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_626fbc8d65025a192d95d355ce7728d0.setIcon(icon_172c47b4346c866b70a1683c06927520);
+            
+    
+            var marker_95a0a449b11247c04e1b559102e7073a = L.marker(
+                [41.647132465183425, -4.730686881610577],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_e3c405f9d6397d73ac8209b6fb10fd24 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_69b0c084d5b2d47e6e2c20ceeaee053e = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_d81df394e81b2aa4ef27c5b28e8d4353 = $(`<div id="html_d81df394e81b2aa4ef27c5b28e8d4353" style="width: 100.0%; height: 100.0%;">     <b>CAM10 – Paseo Zorrilla - c/ San Ildefonso</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara10.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_69b0c084d5b2d47e6e2c20ceeaee053e.setContent(html_d81df394e81b2aa4ef27c5b28e8d4353);
+            
+        
+
+        marker_95a0a449b11247c04e1b559102e7073a.bindPopup(popup_69b0c084d5b2d47e6e2c20ceeaee053e)
+        ;
+
+        
+    
+    
+            marker_95a0a449b11247c04e1b559102e7073a.bindTooltip(
+                `<div>
+                     CAM10 · Paseo Zorrilla - c/ San Ildefonso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_95a0a449b11247c04e1b559102e7073a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_95a0a449b11247c04e1b559102e7073a.setIcon(icon_e3c405f9d6397d73ac8209b6fb10fd24);
+            
+    
+            var marker_17ff71477a0d5d60457e3ac7d9a09801 = L.marker(
+                [41.628324023777175, -4.733605119591346],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_afe74cf01c27cd773d583c557c16f457 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_99d0a61e20def4d62f714af7dfaa5baa = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_7417f02ab9f150c0049d43df0b1b699f = $(`<div id="html_7417f02ab9f150c0049d43df0b1b699f" style="width: 100.0%; height: 100.0%;">     <b>CAM29 – C/ Daniel del Olmo - c/ Norte de Castilla</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara29.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_99d0a61e20def4d62f714af7dfaa5baa.setContent(html_7417f02ab9f150c0049d43df0b1b699f);
+            
+        
+
+        marker_17ff71477a0d5d60457e3ac7d9a09801.bindPopup(popup_99d0a61e20def4d62f714af7dfaa5baa)
+        ;
+
+        
+    
+    
+            marker_17ff71477a0d5d60457e3ac7d9a09801.bindTooltip(
+                `<div>
+                     CAM29 · C/ Daniel del Olmo - c/ Norte de Castilla
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_17ff71477a0d5d60457e3ac7d9a09801.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_17ff71477a0d5d60457e3ac7d9a09801.setIcon(icon_afe74cf01c27cd773d583c557c16f457);
+            
+    
+            var marker_797df16792b6b05226421f84390258d0 = L.marker(
+                [41.627618506793475, -4.729206304987981],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_1bb9db218e9d8268fafcdd9b3bc8ed9e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e020349be0690268e49692d13e67be4d = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_9e95fcbceaba03268efbce9ab143dadb = $(`<div id="html_9e95fcbceaba03268efbce9ab143dadb" style="width: 100.0%; height: 100.0%;">     <b>CAM28 – c/ Daniel del Olmo - c/ Arca Real</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara28.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_e020349be0690268e49692d13e67be4d.setContent(html_9e95fcbceaba03268efbce9ab143dadb);
+            
+        
+
+        marker_797df16792b6b05226421f84390258d0.bindPopup(popup_e020349be0690268e49692d13e67be4d)
+        ;
+
+        
+    
+    
+            marker_797df16792b6b05226421f84390258d0.bindTooltip(
+                `<div>
+                     CAM28 · c/ Daniel del Olmo - c/ Arca Real
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_797df16792b6b05226421f84390258d0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_797df16792b6b05226421f84390258d0.setIcon(icon_1bb9db218e9d8268fafcdd9b3bc8ed9e);
+            
+    
+            var marker_2437d77200afc82ad6809bcb9b107e31 = L.marker(
+                [41.65920642629076, -4.718863726262019],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_315ea79a623fb0b2d7d0e33cd0753a7b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_00496b3fe678dafc1ac0fc90a81586db = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_e74f1af84e4d182bf8158dd66aa3f092 = $(`<div id="html_e74f1af84e4d182bf8158dd66aa3f092" style="width: 100.0%; height: 100.0%;">     <b>CAM27 – Avda. Palencia - c/ Real de Burgos</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara27.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_00496b3fe678dafc1ac0fc90a81586db.setContent(html_e74f1af84e4d182bf8158dd66aa3f092);
+            
+        
+
+        marker_2437d77200afc82ad6809bcb9b107e31.bindPopup(popup_00496b3fe678dafc1ac0fc90a81586db)
+        ;
+
+        
+    
+    
+            marker_2437d77200afc82ad6809bcb9b107e31.bindTooltip(
+                `<div>
+                     CAM27 · Avda. Palencia - c/ Real de Burgos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2437d77200afc82ad6809bcb9b107e31.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2437d77200afc82ad6809bcb9b107e31.setIcon(icon_315ea79a623fb0b2d7d0e33cd0753a7b);
+            
+    
+            var marker_6a1f11fbb93b0fd371be521aa17568e5 = L.marker(
+                [41.657202116677986, -4.720065353665865],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_c12cc11d3cd4e718309d6d06facb9d46 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_249c795f825256b02eaf2677b6e171dc = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_b0df69d80888d933e2b2824eab2c2a6c = $(`<div id="html_b0df69d80888d933e2b2824eab2c2a6c" style="width: 100.0%; height: 100.0%;">     <b>CAM26 – c/ Gondomar - c/ Chancilleria</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara26.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_249c795f825256b02eaf2677b6e171dc.setContent(html_b0df69d80888d933e2b2824eab2c2a6c);
+            
+        
+
+        marker_6a1f11fbb93b0fd371be521aa17568e5.bindPopup(popup_249c795f825256b02eaf2677b6e171dc)
+        ;
+
+        
+    
+    
+            marker_6a1f11fbb93b0fd371be521aa17568e5.bindTooltip(
+                `<div>
+                     CAM26 · c/ Gondomar - c/ Chancilleria
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6a1f11fbb93b0fd371be521aa17568e5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6a1f11fbb93b0fd371be521aa17568e5.setIcon(icon_c12cc11d3cd4e718309d6d06facb9d46);
+            
+    
+            var marker_c3df50bce5c946f8023669bba808d65c = L.marker(
+                [41.658885736752715, -4.72527955829327],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_baa5cf53fc176212a47bf57e7cc3d22d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_757eb0f502dce437c588fb9df1da7ac2 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_4edae72bc506b1d93e0ae1d0892032ec = $(`<div id="html_4edae72bc506b1d93e0ae1d0892032ec" style="width: 100.0%; height: 100.0%;">     <b>CAM25 – Avda. Rondilla de Sta. Teresa - c/ Cardenal Torquemada</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara25.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_757eb0f502dce437c588fb9df1da7ac2.setContent(html_4edae72bc506b1d93e0ae1d0892032ec);
+            
+        
+
+        marker_c3df50bce5c946f8023669bba808d65c.bindPopup(popup_757eb0f502dce437c588fb9df1da7ac2)
+        ;
+
+        
+    
+    
+            marker_c3df50bce5c946f8023669bba808d65c.bindTooltip(
+                `<div>
+                     CAM25 · Avda. Rondilla de Sta. Teresa - c/ Cardenal Torquemada
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c3df50bce5c946f8023669bba808d65c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c3df50bce5c946f8023669bba808d65c.setIcon(icon_baa5cf53fc176212a47bf57e7cc3d22d);
+            
+    
+            var marker_f02020bcd5a3a4159fc0defda4855878 = L.marker(
+                [41.647870051120925, -4.748346512920674],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_7ddd208f4f8cee3a98709bba9a3be034 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_466784ede8734457a670d7ad160158b4 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_560fc53e8b6bcdca751491543f5aee6f = $(`<div id="html_560fc53e8b6bcdca751491543f5aee6f" style="width: 100.0%; height: 100.0%;">     <b>CAM24 – Avda. Padre Acosta - c/ Mieses</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara24.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_466784ede8734457a670d7ad160158b4.setContent(html_560fc53e8b6bcdca751491543f5aee6f);
+            
+        
+
+        marker_f02020bcd5a3a4159fc0defda4855878.bindPopup(popup_466784ede8734457a670d7ad160158b4)
+        ;
+
+        
+    
+    
+            marker_f02020bcd5a3a4159fc0defda4855878.bindTooltip(
+                `<div>
+                     CAM24 · Avda. Padre Acosta - c/ Mieses
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f02020bcd5a3a4159fc0defda4855878.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f02020bcd5a3a4159fc0defda4855878.setIcon(icon_7ddd208f4f8cee3a98709bba9a3be034);
+            
+    
+            var marker_f9307a4671e52f2029d7458fbab85b93 = L.marker(
+                [41.64331625968071, -4.756242921574519],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_84cdf55bb53c2ebf75f3211905cb5530 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b0ddbae9216fd4652ab96e73cff46b56 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_8e4ff48b57812b2a611a0dc87cfbc182 = $(`<div id="html_8e4ff48b57812b2a611a0dc87cfbc182" style="width: 100.0%; height: 100.0%;">     <b>CAM23 – C/ Monasterio Nª Sª  de PRADO - C/ Monasterio del Escorial</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara23.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_b0ddbae9216fd4652ab96e73cff46b56.setContent(html_8e4ff48b57812b2a611a0dc87cfbc182);
+            
+        
+
+        marker_f9307a4671e52f2029d7458fbab85b93.bindPopup(popup_b0ddbae9216fd4652ab96e73cff46b56)
+        ;
+
+        
+    
+    
+            marker_f9307a4671e52f2029d7458fbab85b93.bindTooltip(
+                `<div>
+                     CAM23 · C/ Monasterio Nª Sª  de PRADO - C/ Monasterio del Escorial
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f9307a4671e52f2029d7458fbab85b93.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f9307a4671e52f2029d7458fbab85b93.setIcon(icon_84cdf55bb53c2ebf75f3211905cb5530);
+            
+    
+            var marker_87a94b76bdafe1ac753d50147ca8553b = L.marker(
+                [41.63781643410326, -4.753560717548077],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_738c368d4fe7b1b5684676ce5729abaf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_40e1566ea29891863201ae6988301422 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_b5bd65aebdac9193fd1bcd5e47743e6a = $(`<div id="html_b5bd65aebdac9193fd1bcd5e47743e6a" style="width: 100.0%; height: 100.0%;">     <b>CAM22 – c/ Hernando de Acuña - c/ Prof. Adolfo Miaja de la Muela</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara22.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_40e1566ea29891863201ae6988301422.setContent(html_b5bd65aebdac9193fd1bcd5e47743e6a);
+            
+        
+
+        marker_87a94b76bdafe1ac753d50147ca8553b.bindPopup(popup_40e1566ea29891863201ae6988301422)
+        ;
+
+        
+    
+    
+            marker_87a94b76bdafe1ac753d50147ca8553b.bindTooltip(
+                `<div>
+                     CAM22 · c/ Hernando de Acuña - c/ Prof. Adolfo Miaja de la Muela
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_87a94b76bdafe1ac753d50147ca8553b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_87a94b76bdafe1ac753d50147ca8553b.setIcon(icon_738c368d4fe7b1b5684676ce5729abaf);
+            
+    
+            var marker_f4ed2916b62efdb99f0af9c801cfd4dc = L.marker(
+                [41.62696109324049, -4.759354278245192],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_e5ba7022389401cda43c378be26b5fee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_da4572eb6d81fa585596ccfb46315588 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_3fe90dcf98e3ac46b724788da9a3d819 = $(`<div id="html_3fe90dcf98e3ac46b724788da9a3d819" style="width: 100.0%; height: 100.0%;">     <b>CAM21 – Avda. Zamora - Ctra. Salamanca</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara21.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_da4572eb6d81fa585596ccfb46315588.setContent(html_3fe90dcf98e3ac46b724788da9a3d819);
+            
+        
+
+        marker_f4ed2916b62efdb99f0af9c801cfd4dc.bindPopup(popup_da4572eb6d81fa585596ccfb46315588)
+        ;
+
+        
+    
+    
+            marker_f4ed2916b62efdb99f0af9c801cfd4dc.bindTooltip(
+                `<div>
+                     CAM21 · Avda. Zamora - Ctra. Salamanca
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f4ed2916b62efdb99f0af9c801cfd4dc.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f4ed2916b62efdb99f0af9c801cfd4dc.setIcon(icon_e5ba7022389401cda43c378be26b5fee);
+            
+    
+            var marker_1dc6ac64f5a791abeee239bc18876693 = L.marker(
+                [41.622006439877715, -4.748625462139423],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_82be22b8ddb5063cdebbc7a75d56e2b8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_70ce14bb65950d6064ff4828245325f5 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_35ea3ec6b9b8b0d9ebbb1ca3ecc07a2c = $(`<div id="html_35ea3ec6b9b8b0d9ebbb1ca3ecc07a2c" style="width: 100.0%; height: 100.0%;">     <b>CAM20 – Avda. Zamora - Paseo Zorrilla</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara20.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_70ce14bb65950d6064ff4828245325f5.setContent(html_35ea3ec6b9b8b0d9ebbb1ca3ecc07a2c);
+            
+        
+
+        marker_1dc6ac64f5a791abeee239bc18876693.bindPopup(popup_70ce14bb65950d6064ff4828245325f5)
+        ;
+
+        
+    
+    
+            marker_1dc6ac64f5a791abeee239bc18876693.bindTooltip(
+                `<div>
+                     CAM20 · Avda. Zamora - Paseo Zorrilla
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_1dc6ac64f5a791abeee239bc18876693.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1dc6ac64f5a791abeee239bc18876693.setIcon(icon_82be22b8ddb5063cdebbc7a75d56e2b8);
+            
+    
+            var marker_43c94f3f02a7965e76de06a86189e0e2 = L.marker(
+                [41.64415005247962, -4.7341630180288465],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_dd1e45e1cbae5ac8a4f1f8195ecbb811 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b500640d87d01be82f21e04006f1132d = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_b5b338330e67d3030a60c9ba5c38063b = $(`<div id="html_b5b338330e67d3030a60c9ba5c38063b" style="width: 100.0%; height: 100.0%;">     <b>CAM09 – Paseo Zorrilla - c/ Hospital Militar</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara09.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_b500640d87d01be82f21e04006f1132d.setContent(html_b5b338330e67d3030a60c9ba5c38063b);
+            
+        
+
+        marker_43c94f3f02a7965e76de06a86189e0e2.bindPopup(popup_b500640d87d01be82f21e04006f1132d)
+        ;
+
+        
+    
+    
+            marker_43c94f3f02a7965e76de06a86189e0e2.bindTooltip(
+                `<div>
+                     CAM09 · Paseo Zorrilla - c/ Hospital Militar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_43c94f3f02a7965e76de06a86189e0e2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_43c94f3f02a7965e76de06a86189e0e2.setIcon(icon_dd1e45e1cbae5ac8a4f1f8195ecbb811);
+            
+    
+            var marker_7780340f113f1fb0c2200c5f07d8efb4 = L.marker(
+                [41.646378844769025, -4.720387218149039],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_8f4f327f4dec70181570ffaae0d6d629 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ce997aebf59a190f5e7f6d60c1e6f313 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_3ba1795e8de26ff80777ae20356fbe25 = $(`<div id="html_3ba1795e8de26ff80777ae20356fbe25" style="width: 100.0%; height: 100.0%;">     <b>CAM08 – c/ Nicolas Salmeron - c/ Labradores</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara08.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_ce997aebf59a190f5e7f6d60c1e6f313.setContent(html_3ba1795e8de26ff80777ae20356fbe25);
+            
+        
+
+        marker_7780340f113f1fb0c2200c5f07d8efb4.bindPopup(popup_ce997aebf59a190f5e7f6d60c1e6f313)
+        ;
+
+        
+    
+    
+            marker_7780340f113f1fb0c2200c5f07d8efb4.bindTooltip(
+                `<div>
+                     CAM08 · c/ Nicolas Salmeron - c/ Labradores
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_7780340f113f1fb0c2200c5f07d8efb4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7780340f113f1fb0c2200c5f07d8efb4.setIcon(icon_8f4f327f4dec70181570ffaae0d6d629);
+            
+    
+            var marker_cf0e2eb661ad3a992678ba019d4e28cc = L.marker(
+                [41.64836711990489, -4.725343931189904],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_34790929a2350e3ea8445586cbc73215 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_61f4c8d274085ea7d701ab5cd2fd65c4 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_452aba9d182f4ca8afcdebd859ca3641 = $(`<div id="html_452aba9d182f4ca8afcdebd859ca3641" style="width: 100.0%; height: 100.0%;">     <b>CAM07 – Plaza de España</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara07.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_61f4c8d274085ea7d701ab5cd2fd65c4.setContent(html_452aba9d182f4ca8afcdebd859ca3641);
+            
+        
+
+        marker_cf0e2eb661ad3a992678ba019d4e28cc.bindPopup(popup_61f4c8d274085ea7d701ab5cd2fd65c4)
+        ;
+
+        
+    
+    
+            marker_cf0e2eb661ad3a992678ba019d4e28cc.bindTooltip(
+                `<div>
+                     CAM07 · Plaza de España
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_cf0e2eb661ad3a992678ba019d4e28cc.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cf0e2eb661ad3a992678ba019d4e28cc.setIcon(icon_34790929a2350e3ea8445586cbc73215);
+            
+    
+            var marker_a0a63d3d00efe88e4b67e19fde3098f0 = L.marker(
+                [41.64312384595788, -4.7257087109375],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_6fd6245759b30270024e9d173d626e09 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_698a48186419a42251dcf070df8322f3 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_1beb45fcd0c6bd40d13ce3e51080106a = $(`<div id="html_1beb45fcd0c6bd40d13ce3e51080106a" style="width: 100.0%; height: 100.0%;">     <b>CAM06 – Avda. Estacion del Norte - c/ Recondo</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara06.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_698a48186419a42251dcf070df8322f3.setContent(html_1beb45fcd0c6bd40d13ce3e51080106a);
+            
+        
+
+        marker_a0a63d3d00efe88e4b67e19fde3098f0.bindPopup(popup_698a48186419a42251dcf070df8322f3)
+        ;
+
+        
+    
+    
+            marker_a0a63d3d00efe88e4b67e19fde3098f0.bindTooltip(
+                `<div>
+                     CAM06 · Avda. Estacion del Norte - c/ Recondo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a0a63d3d00efe88e4b67e19fde3098f0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a0a63d3d00efe88e4b67e19fde3098f0.setIcon(icon_6fd6245759b30270024e9d173d626e09);
+            
+    
+            var marker_3d3f6e7e757c94f37614173c2c581a24 = L.marker(
+                [41.653850911005435, -4.73169539032452],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_7330c272be44892af5fe14a944569003 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a1eb931228e25a42ac512151865b74d8 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_4756028b8908e1c22dac6c7ce5ea611c = $(`<div id="html_4756028b8908e1c22dac6c7ce5ea611c" style="width: 100.0%; height: 100.0%;">     <b>CAM05 – Plaza del Poniente</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara05.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_a1eb931228e25a42ac512151865b74d8.setContent(html_4756028b8908e1c22dac6c7ce5ea611c);
+            
+        
+
+        marker_3d3f6e7e757c94f37614173c2c581a24.bindPopup(popup_a1eb931228e25a42ac512151865b74d8)
+        ;
+
+        
+    
+    
+            marker_3d3f6e7e757c94f37614173c2c581a24.bindTooltip(
+                `<div>
+                     CAM05 · Plaza del Poniente
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_3d3f6e7e757c94f37614173c2c581a24.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3d3f6e7e757c94f37614173c2c581a24.setIcon(icon_7330c272be44892af5fe14a944569003);
+            
+    
+            var marker_aa7514b3093dc3119c129a2422b36121 = L.marker(
+                [41.640430053838315, -4.744548512019231],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_c6c01d83606fdf71266572ba259aac8b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8939b5f37516c77a776e0be3d119de5a = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_4633d3d8100ca2a0c64b4a7c6a5cd6f7 = $(`<div id="html_4633d3d8100ca2a0c64b4a7c6a5cd6f7" style="width: 100.0%; height: 100.0%;">     <b>CAM04 – Avda. Salamanca - Avda. Dr. Villacian</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara04.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_8939b5f37516c77a776e0be3d119de5a.setContent(html_4633d3d8100ca2a0c64b4a7c6a5cd6f7);
+            
+        
+
+        marker_aa7514b3093dc3119c129a2422b36121.bindPopup(popup_8939b5f37516c77a776e0be3d119de5a)
+        ;
+
+        
+    
+    
+            marker_aa7514b3093dc3119c129a2422b36121.bindTooltip(
+                `<div>
+                     CAM04 · Avda. Salamanca - Avda. Dr. Villacian
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_aa7514b3093dc3119c129a2422b36121.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_aa7514b3093dc3119c129a2422b36121.setIcon(icon_c6c01d83606fdf71266572ba259aac8b);
+            
+    
+            var marker_6ec5191414847dfaf213efae6ee21052 = L.marker(
+                [41.6521441234567, -4.71390712345678],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_40edcf1994b4de0e7742273908322684 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_613f0987bbfdf80ffb047c729b289cf8 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_186b7ea5fd94faff08ddb9e2f424c7f4 = $(`<div id="html_186b7ea5fd94faff08ddb9e2f424c7f4" style="width: 100.0%; height: 100.0%;">     <b>CAM35 – Plaza Luis Braille</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara35.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_613f0987bbfdf80ffb047c729b289cf8.setContent(html_186b7ea5fd94faff08ddb9e2f424c7f4);
+            
+        
+
+        marker_6ec5191414847dfaf213efae6ee21052.bindPopup(popup_613f0987bbfdf80ffb047c729b289cf8)
+        ;
+
+        
+    
+    
+            marker_6ec5191414847dfaf213efae6ee21052.bindTooltip(
+                `<div>
+                     CAM35 · Plaza Luis Braille
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6ec5191414847dfaf213efae6ee21052.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6ec5191414847dfaf213efae6ee21052.setIcon(icon_40edcf1994b4de0e7742273908322684);
+            
+    
+            var marker_cb0cc6fd5273fded316da406f3475b84 = L.marker(
+                [41.6483991888587, -4.739978036358173],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_23e76955171eea0ad4a471f41758e2e0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5ecddedeb9ca45ac3ae750473dffb4b8 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_9956dee7cbb6ea07a69de46b491c9168 = $(`<div id="html_9956dee7cbb6ea07a69de46b491c9168" style="width: 100.0%; height: 100.0%;">     <b>CAM03 – Avda. Salamanca - Avda. Padre Acosta</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara03.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_5ecddedeb9ca45ac3ae750473dffb4b8.setContent(html_9956dee7cbb6ea07a69de46b491c9168);
+            
+        
+
+        marker_cb0cc6fd5273fded316da406f3475b84.bindPopup(popup_5ecddedeb9ca45ac3ae750473dffb4b8)
+        ;
+
+        
+    
+    
+            marker_cb0cc6fd5273fded316da406f3475b84.bindTooltip(
+                `<div>
+                     CAM03 · Avda. Salamanca - Avda. Padre Acosta
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_cb0cc6fd5273fded316da406f3475b84.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cb0cc6fd5273fded316da406f3475b84.setIcon(icon_23e76955171eea0ad4a471f41758e2e0);
+            
+    
+            var marker_67fb08e9dbf05db37638f233af7ef443 = L.marker(
+                [41.654027290251356, -4.737961018930289],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_ea5e1652b44f9d6b3027b9936c885807 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e9492dba5c73e40339382f6c48d6eb68 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_df771a87fc753449f5ed183ea0bb55f6 = $(`<div id="html_df771a87fc753449f5ed183ea0bb55f6" style="width: 100.0%; height: 100.0%;">     <b>CAM02 – Avda. Salamanca - Avda. Gloria Fuertes</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara02.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_e9492dba5c73e40339382f6c48d6eb68.setContent(html_df771a87fc753449f5ed183ea0bb55f6);
+            
+        
+
+        marker_67fb08e9dbf05db37638f233af7ef443.bindPopup(popup_e9492dba5c73e40339382f6c48d6eb68)
+        ;
+
+        
+    
+    
+            marker_67fb08e9dbf05db37638f233af7ef443.bindTooltip(
+                `<div>
+                     CAM02 · Avda. Salamanca - Avda. Gloria Fuertes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_67fb08e9dbf05db37638f233af7ef443.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_67fb08e9dbf05db37638f233af7ef443.setIcon(icon_ea5e1652b44f9d6b3027b9936c885807);
+            
+    
+            var marker_8cbb379a965fbfa859a927a7529cd96f = L.marker(
+                [41.66044108101223, -4.733133051682692],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_1094177ad80ee957dec3a98fe5aa320f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7f2982247318d03d84d152f85da9e5bf = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_2e13d7f5e9efdecd8f2f4e4963c61b5c = $(`<div id="html_2e13d7f5e9efdecd8f2f4e4963c61b5c" style="width: 100.0%; height: 100.0%;">     <b>CAM01 – Plaza San Bartolome</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara01.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_7f2982247318d03d84d152f85da9e5bf.setContent(html_2e13d7f5e9efdecd8f2f4e4963c61b5c);
+            
+        
+
+        marker_8cbb379a965fbfa859a927a7529cd96f.bindPopup(popup_7f2982247318d03d84d152f85da9e5bf)
+        ;
+
+        
+    
+    
+            marker_8cbb379a965fbfa859a927a7529cd96f.bindTooltip(
+                `<div>
+                     CAM01 · Plaza San Bartolome
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8cbb379a965fbfa859a927a7529cd96f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8cbb379a965fbfa859a927a7529cd96f.setIcon(icon_1094177ad80ee957dec3a98fe5aa320f);
+            
+    
+            var marker_c225a28d1a4d755afa83ee7d9917fbb4 = L.marker(
+                [41.612481960597826, -4.7123620637019235],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_b88209606a7bcf5e2dfde7106c39ddbf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3806128976fade30e3441c556cb99cdf = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_1abb0f570399a7e16dd62033a87fe3ce = $(`<div id="html_1abb0f570399a7e16dd62033a87fe3ce" style="width: 100.0%; height: 100.0%;">     <b>CAM31 – VA30- c/ Topacio</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara31.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_3806128976fade30e3441c556cb99cdf.setContent(html_1abb0f570399a7e16dd62033a87fe3ce);
+            
+        
+
+        marker_c225a28d1a4d755afa83ee7d9917fbb4.bindPopup(popup_3806128976fade30e3441c556cb99cdf)
+        ;
+
+        
+    
+    
+            marker_c225a28d1a4d755afa83ee7d9917fbb4.bindTooltip(
+                `<div>
+                     CAM31 · VA30- c/ Topacio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c225a28d1a4d755afa83ee7d9917fbb4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c225a28d1a4d755afa83ee7d9917fbb4.setIcon(icon_b88209606a7bcf5e2dfde7106c39ddbf);
+            
+    
+            var marker_208a78ff4112b7a5e7ae47447971b665 = L.marker(
+                [41.61222540896739, -4.713263284254808],
+                {
+}
+            ).addTo(map_87a5994ba661aaa984dc865413c0a3c8);
+        
+    
+            var icon_976a02c36d515d412309ddf17641445b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "camera",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3378c5f3867f0bfab30b8a50f1d89e77 = L.popup({
+  "maxWidth": 380,
+});
+
+        
+            
+                var html_1c5e5aaf5e756212297ac219b2d625f4 = $(`<div id="html_1c5e5aaf5e756212297ac219b2d625f4" style="width: 100.0%; height: 100.0%;">     <b>CAM30 – VA30 - Ctra. Segovia</b><br>     <img src="https://www10.ava.es/infotrafico/rlt/images/camara30.jpg" width="340"          onload="var i=this;setTimeout(function(){if(i.isConnected){i.src=i.src.split('?')[0]+'?t='+Date.now();}},60000);"          onerror="this.replaceWith('⚠️ Cámara no disponible ahora mismo');"><br>     <small>Imagen en directo · se refresca sola cada 60 s</small>     </div>`)[0];
+                popup_3378c5f3867f0bfab30b8a50f1d89e77.setContent(html_1c5e5aaf5e756212297ac219b2d625f4);
+            
+        
+
+        marker_208a78ff4112b7a5e7ae47447971b665.bindPopup(popup_3378c5f3867f0bfab30b8a50f1d89e77)
+        ;
+
+        
+    
+    
+            marker_208a78ff4112b7a5e7ae47447971b665.bindTooltip(
+                `<div>
+                     CAM30 · VA30 - Ctra. Segovia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_208a78ff4112b7a5e7ae47447971b665.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_208a78ff4112b7a5e7ae47447971b665.setIcon(icon_976a02c36d515d412309ddf17641445b);
+            
+</script>
+</html>

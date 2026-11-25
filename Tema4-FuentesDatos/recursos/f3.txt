@@ -1,0 +1,5 @@
+F3 - Línea 1: Lunes
+F3 - Línea 2: Martes
+F3 - Línea 3: Miércoles
+F3 - Línea 4: Jueves
+F3 - Línea 5: Viernes

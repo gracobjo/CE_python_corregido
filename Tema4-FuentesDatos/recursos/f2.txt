@@ -1,0 +1,5 @@
+F2 - Línea 1: Rojo
+F2 - Línea 2: Verde
+F2 - Línea 3: Azul
+F2 - Línea 4: Amarillo
+F2 - Línea 5: Negro

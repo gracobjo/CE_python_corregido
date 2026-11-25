@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rastreador de Migración: Mariposa Monarca</title>
+    <!-- Estilos de Leaflet (Mapa) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { margin: 0; font-family: sans-serif; }
+        #map { height: 100vh; width: 100%; }
+        .info-box { position: absolute; top: 10px; right: 10px; z-index: 1000; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.2); max-width: 300px; }
+        .popup-img { width: 100%; max-width: 200px; border-radius: 5px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="info-box">
+        <h3>🦋 Avistamientos de Monarca</h3>
+        <p>Datos en tiempo real de GBIF / iNaturalist.</p>
+        <p id="status">Cargando datos...</p>
+    </div>
+
+    <div id="map"></div>
+
+    <!-- Script de Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // 1. Inicializar el mapa centrado en Norteamérica
+        const map = L.map('map').setView([35.0, -100.0], 4);
+
+        // 2. Añadir la capa de mapa base (OpenStreetMap, gratuito)
+        // ✅ Funciona desde file:// sin bloqueos
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '© CARTO © OpenStreetMap',
+    subdomains: 'abcd',
+    maxZoom: 20
+}).addTo(map);
+
+        // 3. URL de la API de GBIF (limitamos a 15 para que el mapa no se sature)
+        const apiUrl = "https://api.gbif.org/v1/occurrence/search?scientificName=Danaus+plexippus&hasCoordinate=true&mediaType=StillImage&limit=15";
+
+        // 4. Obtener los datos y pintarlos
+        fetch(apiUrl)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('status').innerText = `Mostrando ${data.results.length} avistamientos recientes.`;
+                
+                data.results.forEach(obs => {
+                    const lat = obs.decimalLatitude;
+                    const lng = obs.decimalLongitude;
+                    const date = obs.eventDate ? obs.eventDate.split('T')[0] : 'Fecha desconocida';
+                    const location = obs.verbatimLocality || `${obs.stateProvince}, ${obs.country}`;
+                    
+                    // Buscar si hay imagen
+                    let imgUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Monarch_butterfly_on_flower.jpg/200px-Monarch_butterfly_on_flower.jpg"; // Imagen por defecto
+                    if (obs.media && obs.media.length > 0) {
+                        imgUrl = obs.media[0].identifier;
+                    }
+
+                    // Crear marcador
+                    const marker = L.marker([lat, lng]).addTo(map);
+                    
+                    // Crear contenido del popup
+                    const popupContent = `
+                        <b>📍 ${location}</b><br>
+                        📅 Fecha: ${date}<br>
+                        🦋 Etapa: ${obs.lifeStage || 'No especificada'}<br>
+                        📷 Foto: <a href="${obs.references}" target="_blank">Ver original</a><br>
+                        <img src="${imgUrl}" class="popup-img" alt="Monarca">
+                    `;
+                    
+                    marker.bindPopup(popupContent);
+                });
+            })
+            .catch(error => {
+                console.error("Error al obtener datos:", error);
+                document.getElementById('status').innerText = "Error al cargar los datos.";
+            });
+    </script>
+</body>
+</html>

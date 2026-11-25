@@ -1,0 +1,5 @@
+F1 - Línea 1: Manzana
+F1 - Línea 2: Pera
+F1 - Línea 3: Naranja
+F1 - Línea 4: Plátano
+F1 - Línea 5: Uva

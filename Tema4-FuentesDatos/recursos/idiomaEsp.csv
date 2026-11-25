@@ -1,0 +1,25 @@
+codigo;nombre;capital;idiomas_oficiales;poblacion;bandera_png;region;organizaciones;numero_zonas_horarias
+ARG;Argentina;Buenos Aires;Guarani, Spanish;46466688;https://flags.restcountries.com/v5/w640/ar.png;Americas;G20, ONU;
+BLZ;Belice;Belmopan;Belize Kriol, English, Spanish;418982;https://flags.restcountries.com/v5/w640/bz.png;Americas;Mancomunidad de Naciones, ONU;
+BOL;Bolivia;Sucre, La Paz;Aymara, Guarani, Quechua, Spanish;11365333;https://flags.restcountries.com/v5/w640/bo.png;Americas;ONU;
+CHL;Chile;Santiago;Spanish;20150948;https://flags.restcountries.com/v5/w640/cl.png;Americas;OCDE, ONU;2
+COL;Colombia;Bogotá;Spanish;53399171;https://flags.restcountries.com/v5/w640/co.png;Americas;OCDE, ONU;
+CRI;Costa Rica;San José;Spanish;5160700;https://flags.restcountries.com/v5/w640/cr.png;Americas;OCDE, ONU;
+CUB;Cuba;Havana;Spanish;9434593;https://flags.restcountries.com/v5/w640/cu.png;Americas;ONU;
+DOM;República Dominicana;Santo Domingo;Spanish;11532151;https://flags.restcountries.com/v5/w640/do.png;Americas;ONU;
+ECU;Ecuador;Quito;Spanish;18135478;https://flags.restcountries.com/v5/w640/ec.png;Americas;ONU;2
+ESH;Sahara Occidental;El Aaiún;Hassaniya Arabic, Spanish;510713;https://flags.restcountries.com/v5/w640/eh.png;Africa;Unión Africana;
+ESP;España;Madrid;Spanish, Catalan, Basque, Galician, Aranese;49935642;https://flags.restcountries.com/v5/w640/es.png;Europe;Unión Europea, Zona Euro, OTAN, OCDE, Espacio Schengen, ONU;2
+GNQ;Guinea Ecuatorial;Malabo;French, Portuguese, Spanish;1795834;https://flags.restcountries.com/v5/w640/gq.png;Africa;Unión Africana, OPEP, ONU;
+GTM;Guatemala;Guatemala City;Spanish;18406359;https://flags.restcountries.com/v5/w640/gt.png;Americas;ONU;
+GUM;Guam;Hagåtña;Chamorro, English, Spanish;153836;https://flags.restcountries.com/v5/w640/gu.png;Oceania;;
+HND;Honduras;Tegucigalpa;Spanish;10186738;https://flags.restcountries.com/v5/w640/hn.png;Americas;ONU;
+MEX;México;Mexico City;Spanish;131231919;https://flags.restcountries.com/v5/w640/mx.png;Americas;G20, OCDE, ONU;3
+NIC;Nicaragua;Managua;Spanish;6874748;https://flags.restcountries.com/v5/w640/ni.png;Americas;ONU;
+PAN;Panamá;Panama City;Spanish;4064780;https://flags.restcountries.com/v5/w640/pa.png;Americas;ONU;
+PER;Perú;Lima;Aymara, Quechua, Spanish;34157732;https://flags.restcountries.com/v5/w640/pe.png;Americas;ONU;
+PRI;Puerto Rico;San Juan;English, Spanish;3184195;https://flags.restcountries.com/v5/w640/pr.png;Americas;;
+PRY;Paraguay;Asunción;Guarani, Spanish;6109644;https://flags.restcountries.com/v5/w640/py.png;Americas;ONU;
+SLV;El Salvador;San Salvador;Spanish;6029976;https://flags.restcountries.com/v5/w640/sv.png;Americas;ONU;
+URY;Uruguay;Montevideo;Spanish;3480601;https://flags.restcountries.com/v5/w640/uy.png;Americas;ONU;
+VEN;Venezuela;Caracas;Spanish;28633711;https://flags.restcountries.com/v5/w640/ve.png;Americas;OPEP, ONU;

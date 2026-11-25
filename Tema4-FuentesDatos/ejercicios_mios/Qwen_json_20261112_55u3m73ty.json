@@ -1,0 +1,420 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# Análisis del script de filtrado de CSV con interfaz gráfica\n",
+    "\n",
+    "Este notebook analiza paso a paso un script que:\n",
+    "1. Lee un CSV con 100 personas\n",
+    "2. Aplica filtros por edad y ciudad\n",
+    "3. Guarda el resultado en un nuevo CSV\n",
+    "4. Muestra los resultados en consola ordenados\n",
+    "5. Presenta una ventana gráfica con tabla ordenable"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 1. Importaciones\n",
+    "\n",
+    "Se importan 5 módulos:\n",
+    "- `csv`: lectura/escritura de CSVs\n",
+    "- `tkinter`: interfaz gráfica base\n",
+    "- `tkinter.font`: para medir anchos de texto en píxeles\n",
+    "- `pathlib.Path`: manejo moderno de rutas\n",
+    "- `tkinter.ttk`: widgets con mejor aspecto visual"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import csv\n",
+    "import tkinter as tk\n",
+    "import tkinter.font as tkfont\n",
+    "from pathlib import Path\n",
+    "from tkinter import ttk"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 2. Configuración de rutas\n",
+    "\n",
+    "Se calcula la ruta a la carpeta `recursos` de forma **relativa al script** (no al directorio de trabajo). Esto hace que el código funcione sin importar desde dónde se ejecute.\n",
+    "\n",
+    "- `Path(__file__)` → ruta del script actual\n",
+    "- `.resolve()` → convierte a ruta absoluta\n",
+    "- `.parents[1]` → sube 2 niveles en la jerarquía\n",
+    "- `/ \"recursos\"` → añade la carpeta recursos"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "recursos = Path(__file__).resolve().parents[1] / \"recursos\"\n",
+    "ruta_entrada = recursos / \"personas_100.csv\"\n",
+    "ruta_salida = recursos / \"personas_filtradas_with.csv\"\n",
+    "\n",
+    "print(f\"Ruta de entrada: {ruta_entrada}\")\n",
+    "print(f\"Ruta de salida: {ruta_salida}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 3. Definición del filtro y validación\n",
+    "\n",
+    "El filtro es un diccionario con dos criterios:\n",
+    "- **edad**: lista de 1 o 2 valores (rango inclusivo)\n",
+    "- **ciudad**: lista de ciudades válidas\n",
+    "\n",
+    "La validación comprueba que el filtro de edad tenga como máximo 2 valores. Se eliminó la validación de orden (mínimo < máximo) respecto al código original."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "filtro = {\n",
+    "    \"edad\": [20, 60],\n",
+    "    \"ciudad\": [\"Valladolid\", \"Madrid\", \"Oviedo\", \"Barcelona\", \"Sevilla\", \"Zaragoza\"]\n",
+    "}\n",
+    "edades = filtro[\"edad\"]\n",
+    "\n",
+    "if len(edades) > 2:\n",
+    "    raise ValueError(\"El filtro de edad debe tener 0, 1 o 2 valores.\")\n",
+    "\n",
+    "print(f\"Filtro de edad: {edades}\")\n",
+    "print(f\"Filtro de ciudad: {filtro['ciudad']}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 4. Lectura, filtrado y escritura del CSV\n",
+    "\n",
+    "Se abren **dos ficheros simultáneamente** usando la sintaxis moderna con paréntesis:\n",
+    "- `archivo`: entrada en modo lectura (`\"r\"`)\n",
+    "- `fsalida`: salida en modo escritura (`\"w\"`)\n",
+    "\n",
+    "Para cada fila:\n",
+    "1. Se convierte la edad a entero\n",
+    "2. Se comprueba si está en el rango de edades\n",
+    "3. Se comprueba si la ciudad está en la lista\n",
+    "4. Si pasa ambos filtros, se escribe en el CSV de salida y se guarda en memoria"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "columnas = [\"dni\", \"nombre\", \"edad\", \"ciudad\", \"telefono\"]\n",
+    "registros_filtrados = []\n",
+    "\n",
+    "with (\n",
+    "    open(ruta_entrada, \"r\", newline=\"\", encoding=\"utf-8\") as archivo,\n",
+    "    open(ruta_salida, \"w\", newline=\"\", encoding=\"utf-8\") as fsalida,\n",
+    "):\n",
+    "    lector = csv.DictReader(archivo)\n",
+    "    escritor = csv.DictWriter(fsalida, fieldnames=columnas)\n",
+    "    escritor.writeheader()\n",
+    "\n",
+    "    for fila in lector:\n",
+    "        pasa_filtro = True\n",
+    "        edad = int(fila[\"edad\"])\n",
+    "\n",
+    "        # Filtro de edad: 1 valor = exacto, 2 valores = rango\n",
+    "        if len(edades) == 1 and edad != edades[0]:\n",
+    "            pasa_filtro = False\n",
+    "        elif len(edades) == 2 and not edades[0] <= edad <= edades[1]:\n",
+    "            pasa_filtro = False\n",
+    "\n",
+    "        # Filtro de ciudad\n",
+    "        if filtro[\"ciudad\"] and fila[\"ciudad\"] not in filtro[\"ciudad\"]:\n",
+    "            pasa_filtro = False\n",
+    "\n",
+    "        if pasa_filtro:\n",
+    "            escritor.writerow(fila)\n",
+    "            registros_filtrados.append(fila)\n",
+    "\n",
+    "print(f\"Fichero '{ruta_salida.name}' creado con {len(registros_filtrados)} registros.\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 5. Salida en consola ordenada\n",
+    "\n",
+    "**Nueva funcionalidad** respecto al código original. Muestra los resultados en la terminal:\n",
+    "- Ordenados por **ciudad** (alfabéticamente, ignorando mayúsculas con `casefold()`)\n",
+    "- Dentro de cada ciudad, ordenados por **edad** (numéricamente)\n",
+    "- Numerados consecutivamente\n",
+    "- Si no hay resultados, muestra un mensaje informativo\n",
+    "\n",
+    "La clave de ordenación es una tupla: `(ciudad, edad)`. Python ordena primero por el primer elemento, y en caso de empate, por el segundo."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "print(f\"\\nNúmero total de resultados: {len(registros_filtrados)}\")\n",
+    "\n",
+    "if registros_filtrados:\n",
+    "    registros_ordenados_terminal = sorted(\n",
+    "        registros_filtrados,\n",
+    "        key=lambda fila: (fila[\"ciudad\"].casefold(), int(fila[\"edad\"])),\n",
+    "    )\n",
+    "    for numero, fila in enumerate(registros_ordenados_terminal, start=1):\n",
+    "        print(\n",
+    "            f\"{numero}. DNI: {fila['dni']} | Nombre: {fila['nombre']} | \"\n",
+    "            f\"Edad: {fila['edad']} | Ciudad: {fila['ciudad']} | \"\n",
+    "            f\"Teléfono: {fila['telefono']}\"\n",
+    "        )\n",
+    "else:\n",
+    "    print(\"No se encontraron personas que cumplan los filtros.\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 6. Creación de la ventana gráfica\n",
+    "\n",
+    "Se crea la ventana principal con tkinter y un marco (frame) que la ocupa toda. Se añade una etiqueta superior que muestra el número de personas filtradas.\n",
+    "\n",
+    "**Cambio importante**: se eliminó `ventana.geometry(\"900x400\")` del inicio. El tamaño se calculará dinámicamente más adelante según el contenido."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ventana = tk.Tk()\n",
+    "ventana.title(\"Personas filtradas\")\n",
+    "\n",
+    "marco = ttk.Frame(ventana, padding=10)\n",
+    "marco.pack(fill=\"both\", expand=True)\n",
+    "\n",
+    "ttk.Label(\n",
+    "    marco,\n",
+    "    text=f\"Personas filtradas: {len(registros_filtrados)}\",\n",
+    ").grid(row=0, column=0, columnspan=2, sticky=\"w\", pady=(0, 8))\n",
+    "\n",
+    "tabla = ttk.Treeview(marco, columns=columnas, show=\"headings\")\n",
+    "orden_ascendente = {columna: True for columna in columnas}"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 7. Función de ordenamiento de la tabla\n",
+    "\n",
+    "Se ejecuta al hacer clic en el encabezado de cualquier columna:\n",
+    "1. Obtiene todas las filas de la tabla\n",
+    "2. Si es la columna \"edad\", ordena numéricamente (convirtiendo a `int`)\n",
+    "3. Para otras columnas, ordena alfabéticamente con `casefold()` (ignora mayúsculas/minúsculas)\n",
+    "4. Reordena las filas en la tabla\n",
+    "5. Invierte el estado de ordenación para el próximo clic (ascendente ↔ descendente)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def ordenar_treeview(columna):\n",
+    "    filas = [\n",
+    "        (tabla.set(elemento, columna), elemento)\n",
+    "        for elemento in tabla.get_children(\"\")\n",
+    "    ]\n",
+    "    if columna == \"edad\":\n",
+    "        filas.sort(\n",
+    "            key=lambda fila: int(fila[0]),\n",
+    "            reverse=not orden_ascendente[columna],\n",
+    "        )\n",
+    "    else:\n",
+    "        filas.sort(\n",
+    "            key=lambda fila: fila[0].casefold(),\n",
+    "            reverse=not orden_ascendente[columna],\n",
+    "        )\n",
+    "\n",
+    "    for indice, (_, elemento) in enumerate(filas):\n",
+    "        tabla.move(elemento, \"\", indice)\n",
+    "\n",
+    "    orden_ascendente[columna] = not orden_ascendente[columna]\n",
+    "\n",
+    "print(\"Función de ordenamiento definida correctamente\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 8. Configuración de columnas con anchos dinámicos\n",
+    "\n",
+    "**Mejora importante** respecto al código original. En lugar de usar anchos fijos:\n",
+    "\n",
+    "1. Se crea un objeto `Font` para medir texto\n",
+    "2. Para cada columna, se calcula el ancho máximo entre:\n",
+    "   - El título de la columna\n",
+    "   - Todos los valores de esa columna en los datos\n",
+    "3. Se añaden 20 píxeles de padding\n",
+    "4. Se fija `minwidth=ancho` y `stretch=False` para que las columnas no se redimensionen\n",
+    "\n",
+    "Esto garantiza que **todo el contenido sea visible** sin truncar textos."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "fuente_treeview = tkfont.Font(root=ventana)\n",
+    "anchos_columnas = []\n",
+    "\n",
+    "for columna, titulo in [\n",
+    "    (\"dni\", \"DNI\"),\n",
+    "    (\"nombre\", \"Nombre\"),\n",
+    "    (\"edad\", \"Edad\"),\n",
+    "    (\"ciudad\", \"Ciudad\"),\n",
+    "    (\"telefono\", \"Teléfono\"),\n",
+    "]:\n",
+    "    tabla.heading(\n",
+    "        columna,\n",
+    "        text=titulo,\n",
+    "        command=lambda col=columna: ordenar_treeview(col),\n",
+    "    )\n",
+    "    # Calcular ancho máximo entre título y todos los valores\n",
+    "    ancho = max(\n",
+    "        fuente_treeview.measure(valor)\n",
+    "        for valor in [titulo, *(fila[columna] for fila in registros_filtrados)]\n",
+    "    ) + 20\n",
+    "    tabla.column(columna, width=ancho, minwidth=ancho, stretch=False, anchor=\"w\")\n",
+    "    anchos_columnas.append(ancho)\n",
+    "    print(f\"Columna '{titulo}': {ancho} píxeles\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 9. Cálculo dinámico del tamaño de la ventana\n",
+    "\n",
+    "**Nueva funcionalidad**. El ancho de la ventana se calcula automáticamente:\n",
+    "- Suma todos los anchos de columna + 45 píxeles de margen\n",
+    "- Obtiene el ancho de la pantalla del usuario\n",
+    "- Usa el **mínimo** entre ambos para que no se salga de la pantalla\n",
+    "- La altura se fija en 400 píxeles\n",
+    "\n",
+    "Esto hace que la ventana se adapte al contenido y al dispositivo."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ancho_contenido = sum(anchos_columnas) + 45\n",
+    "ancho_pantalla = ventana.winfo_screenwidth() - 40\n",
+    "ventana.geometry(f\"{min(ancho_contenido, ancho_pantalla)}x400\")\n",
+    "\n",
+    "print(f\"Ancho del contenido: {ancho_contenido} píxeles\")\n",
+    "print(f\"Ancho de la pantalla: {ancho_pantalla} píxeles\")\n",
+    "print(f\"Ancho final de la ventana: {min(ancho_contenido, ancho_pantalla)} píxeles\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 10. Inserción de datos y scrollbars\n",
+    "\n",
+    "Se insertan todas las filas filtradas en la tabla y se añaden barras de desplazamiento vertical y horizontal para navegar si hay muchos datos o las columnas no caben en la ventana."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "for fila in registros_filtrados:\n",
+    "    tabla.insert(\"\", \"end\", values=[fila[columna] for columna in columnas])\n",
+    "\n",
+    "barra_vertical = ttk.Scrollbar(marco, orient=\"vertical\", command=tabla.yview)\n",
+    "barra_horizontal = ttk.Scrollbar(marco, orient=\"horizontal\", command=tabla.xview)\n",
+    "tabla.configure(\n",
+    "    yscrollcommand=barra_vertical.set,\n",
+    "    xscrollcommand=barra_horizontal.set,\n",
+    ")\n",
+    "\n",
+    "tabla.grid(row=1, column=0, sticky=\"nsew\")\n",
+    "barra_vertical.grid(row=1, column=1, sticky=\"ns\")\n",
+    "barra_horizontal.grid(row=2, column=0, sticky=\"ew\")\n",
+    "marco.rowconfigure(1, weight=1)\n",
+    "marco.columnconfigure(0, weight=1)\n",
+    "\n",
+    "print(\"Tabla configurada con scrollbars\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 11. Bucle principal de la ventana\n",
+    "\n",
+    "Se inicia el bucle principal de tkinter. La ventana se mantiene abierta y responde a eventos (clics en encabezados, scroll, redimensionado) hasta que el usuario la cierre.\n",
+    "\n",
+    "**Nota**: Esta celda bloqueará la ejecución del notebook hasta que cierres la ventana."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "ventana.mainloop()"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "name": "python",
+   "version": "3.10.0"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

@@ -1,0 +1,10 @@
+--- Líneas extraídas de f1.txt ---
+F1 - Línea 2: Pera
+F1 - Línea 4: Plátano
+F1 - Línea 5: Uva--- Líneas extraídas de f2.txt ---
+F2 - Línea 2: Verde
+F2 - Línea 4: Amarillo
+F2 - Línea 5: Negro--- Líneas extraídas de f3.txt ---
+F3 - Línea 2: Martes
+F3 - Línea 4: Jueves
+F3 - Línea 5: Viernes
