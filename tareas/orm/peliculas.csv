@@ -1,0 +1,101 @@
+titulo,director,ano_creacion,genero,duracion
+La bola negra,Javis,2023,historia,180
+Cinema Paradiso,Giuseppe Tornatore,1988,Drama,155
+Amélie,Jean-Pierre Jeunet,2001,Comedia,122
+Blade Runner,Ridley Scott,1982,Ciencia ficción,117
+Psicosis,Alfred Hitchcock,1960,Terror,109
+Ciudadano Kane,Orson Welles,1941,Drama,119
+Casablanca,Michael Curtiz,1942,Romance,102
+Vértigo,Alfred Hitchcock,1958,Thriller,128
+La ventana indiscreta,Alfred Hitchcock,1954,Thriller,112
+Con faldas y a lo loco,Billy Wilder,1959,Comedia,121
+El apartamento,Billy Wilder,1960,Comedia,125
+Sed de mal,Orson Welles,1958,Crimen,95
+Los siete samuráis,Akira Kurosawa,1954,Aventura,207
+Rashomon,Akira Kurosawa,1950,Drama,88
+Cuentos de Tokio,Yasujiro Ozu,1953,Drama,136
+Ladrón de bicicletas,Vittorio De Sica,1948,Drama,89
+La dolce vita,Federico Fellini,1960,Drama,174
+Fellini 8½,Federico Fellini,1963,Drama,138
+El gatopardo,Luchino Visconti,1963,Drama,186
+Persona,Ingmar Bergman,1966,Drama,83
+El séptimo sello,Ingmar Bergman,1957,Fantasía,96
+Fresas salvajes,Ingmar Bergman,1957,Drama,91
+Al final de la escapada,Jean-Luc Godard,1960,Crimen,90
+Los cuatrocientos golpes,François Truffaut,1959,Drama,99
+Taxi Driver,Martin Scorsese,1976,Crimen,114
+Toro salvaje,Martin Scorsese,1980,Drama,129
+Uno de los nuestros,Martin Scorsese,1990,Crimen,145
+Los infiltrados,Martin Scorsese,2006,Crimen,151
+El padrino II,Francis Ford Coppola,1974,Drama,202
+Apocalypse Now,Francis Ford Coppola,1979,Bélico,153
+La conversación,Francis Ford Coppola,1974,Thriller,113
+Chinatown,Roman Polanski,1974,Crimen,130
+El pianista,Roman Polanski,2002,Drama,150
+Alguien voló sobre el nido del cuco,Milos Forman,1975,Drama,133
+Amadeus,Milos Forman,1984,Drama,160
+La naranja mecánica,Stanley Kubrick,1971,Ciencia ficción,136
+2001: Una odisea del espacio,Stanley Kubrick,1968,Ciencia ficción,149
+El resplandor,Stanley Kubrick,1980,Terror,146
+La chaqueta metálica,Stanley Kubrick,1987,Bélico,116
+Senderos de gloria,Stanley Kubrick,1957,Bélico,88
+Barry Lyndon,Stanley Kubrick,1975,Drama,185
+Tiburón,Steven Spielberg,1975,Aventura,124
+E.T. el extraterrestre,Steven Spielberg,1982,Ciencia ficción,115
+En busca del arca perdida,Steven Spielberg,1981,Aventura,115
+Salvar al soldado Ryan,Steven Spielberg,1998,Bélico,169
+Atrápame si puedes,Steven Spielberg,2002,Comedia,141
+La guerra de las galaxias,George Lucas,1977,Ciencia ficción,121
+El imperio contraataca,Irvin Kershner,1980,Ciencia ficción,124
+El retorno del Jedi,Richard Marquand,1983,Ciencia ficción,131
+Terminator 2,James Cameron,1991,Ciencia ficción,137
+Aliens el regreso,James Cameron,1986,Ciencia ficción,137
+Avatar,James Cameron,2009,Ciencia ficción,162
+La comunidad del anillo,Peter Jackson,2001,Fantasía,178
+Las dos torres,Peter Jackson,2002,Fantasía,179
+El retorno del rey,Peter Jackson,2003,Fantasía,201
+King Kong,Peter Jackson,2005,Aventura,187
+Memento,Christopher Nolan,2000,Thriller,113
+El truco final,Christopher Nolan,2006,Misterio,130
+Dunkerque,Christopher Nolan,2017,Bélico,106
+Oppenheimer,Christopher Nolan,2023,Drama,180
+Kill Bill Vol. 1,Quentin Tarantino,2003,Acción,111
+Django desencadenado,Quentin Tarantino,2012,Western,165
+Malditos bastardos,Quentin Tarantino,2009,Bélico,153
+Reservoir Dogs,Quentin Tarantino,1992,Crimen,99
+Érase una vez en Hollywood,Quentin Tarantino,2019,Comedia,161
+Zodiac,David Fincher,2007,Thriller,157
+La red social,David Fincher,2010,Drama,120
+Perdida,David Fincher,2014,Thriller,149
+Mulholland Drive,David Lynch,2001,Misterio,147
+Terciopelo azul,David Lynch,1986,Misterio,120
+El hombre elefante,David Lynch,1980,Drama,124
+Cadena perpetua,Frank Darabont,1994,Drama,142
+La milla verde,Frank Darabont,1999,Fantasía,189
+Gran Torino,Clint Eastwood,2008,Drama,116
+Million Dollar Baby,Clint Eastwood,2004,Drama,132
+Sin perdón,Clint Eastwood,1992,Western,130
+El bueno el feo y el malo,Sergio Leone,1966,Western,178
+Hasta que llegó su hora,Sergio Leone,1968,Western,165
+Érase una vez en América,Sergio Leone,1984,Crimen,229
+Léon,Luc Besson,1994,Acción,110
+El quinto elemento,Luc Besson,1997,Ciencia ficción,126
+Delicatessen,Jean-Pierre Jeunet,1991,Comedia,99
+Intocable,Olivier Nakache,2011,Comedia,112
+La vida es bella,Roberto Benigni,1997,Comedia,116
+La gran belleza,Paolo Sorrentino,2013,Drama,141
+Amores perros,Alejandro González Iñárritu,2000,Drama,154
+Birdman,Alejandro González Iñárritu,2014,Comedia,119
+El renacido,Alejandro González Iñárritu,2015,Aventura,156
+Gravity,Alfonso Cuarón,2013,Ciencia ficción,91
+Roma,Alfonso Cuarón,2018,Drama,135
+Y tu mamá también,Alfonso Cuarón,2001,Drama,106
+La forma del agua,Guillermo del Toro,2017,Fantasía,123
+El espinazo del diablo,Guillermo del Toro,2001,Terror,106
+Viridiana,Luis Buñuel,1961,Drama,90
+El discreto encanto de la burguesía,Luis Buñuel,1972,Comedia,102
+El espíritu de la colmena,Víctor Erice,1973,Drama,98
+Volver,Pedro Almodóvar,2006,Comedia,121
+Hable con ella,Pedro Almodóvar,2002,Drama,112
+Mujeres al borde de un ataque de nervios,Pedro Almodóvar,1988,Comedia,89
+Abre los ojos,Alejandro Amenábar,1997,Thriller,119
