@@ -34,12 +34,12 @@ INSERT INTO staging (TITULO, DIRECTOR, ANO_CREACION, GENERO, DURACION) VALUES
 ('Se7en', 'David Fincher', 1995, 'Thriller', 127),
 ('Los otros', 'Alejandro Amenábar', 2001, 'Terror', 104);
 
-INSERT IGNORE INTO generos (NOMBRE)
+INSERT IGNORE INTO genero (NOMBRE)
 SELECT DISTINCT GENERO FROM staging;
 
 INSERT INTO peliculas (TITULO, DIRECTOR, ANO_CREACION, id_genero, DURACION)
 SELECT s.TITULO, s.DIRECTOR, s.ANO_CREACION, g.id_genero, s.DURACION
 FROM staging s
-JOIN generos g ON g.NOMBRE = s.GENERO;
+JOIN genero g ON g.NOMBRE = s.GENERO;
 
 DROP TEMPORARY TABLE staging;
