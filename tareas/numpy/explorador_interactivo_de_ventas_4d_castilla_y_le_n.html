@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explorador NumPy 4D · Ventas Castilla y León (2021–2025)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Estilos finos para barras de desplazamiento en la tabla CSV */
+    .csv-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .csv-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .csv-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .csv-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Animación suave para el modal */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: modalIn 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Cabecera principal -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <!-- Icono cubo 4D SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                Dataset NumPy 4D · Ventas Castilla y León
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-brand-50 text-brand-700 border border-brand-100">
+                ventas_4d.shape = (5, 365, 9, 10)
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              5 años (2021–2025) · 365 días · 9 provincias · 10 productos (<span class="font-mono text-slate-700">p1;p2;…;p10</span>) por celda
+            </p>
+          </div>
+        </div>
+
+        <!-- Navegación por pestañas -->
+        <nav class="flex bg-slate-100 p-1 rounded-xl self-start md:self-auto" role="tablist">
+          <button
+            id="tab-tabla"
+            type="button"
+            class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-brand-700 shadow-sm"
+            onclick="cambiarPestana('tabla')"
+          >
+            Vista Tabla CSV
+          </button>
+          <button
+            id="tab-provincias"
+            type="button"
+            class="px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900"
+            onclick="cambiarPestana('provincias')"
+          >
+            Totales por Provincia
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+
+    <!-- Tarjetas KPI de cabecera -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Indicadores clave del dataset">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Forma (Shape)</span>
+          <span class="text-xs font-medium text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md">ndarray</span>
+        </div>
+        <div class="mt-2 font-mono text-2xl font-bold text-slate-900">(5, 365, 9, 10)</div>
+        <p class="mt-1 text-xs text-slate-500">(años, días, provincias, productos)</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Dimensiones</span>
+          <span class="text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">.ndim</span>
+        </div>
+        <div class="mt-2 text-2xl font-bold text-slate-900">4D</div>
+        <p class="mt-1 text-xs text-slate-500">Ejes 0, 1, 2 y 3 indexables</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total de Registros</span>
+          <span class="text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">.size</span>
+        </div>
+        <div class="mt-2 text-2xl font-bold text-slate-900">164.250</div>
+        <p class="mt-1 text-xs text-slate-500">5 × 365 × 9 × 10 valores enteros</p>
+      </div>
+
+      <div class="bg-gradient-to-br from-brand-600 to-indigo-800 rounded-2xl p-4 sm:p-5 shadow-sm text-white">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-100">Ventas Totales (5 años)</span>
+          <span class="text-xs font-mono bg-white/15 px-2 py-0.5 rounded-md">2021–2025</span>
+        </div>
+        <div class="mt-2 text-2xl font-bold">4.110.432 <span class="text-sm font-normal text-indigo-100">uds.</span></div>
+        <p class="mt-1 text-xs text-indigo-100">Media anual: 822.086 unidades</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: VISTA TABLA CSV -->
+    <section id="seccion-tabla" class="space-y-4">
+
+      <!-- Barra de controles: Año + Buscador de día + Muestra -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- Selector de Año -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+              1. Selecciona el Año (eje 0)
+            </span>
+            <div class="flex flex-wrap gap-2" id="selector-anios">
+              <!-- Botones generados por JS -->
+            </div>
+          </div>
+
+          <!-- Total del año seleccionado -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 flex items-center gap-3 self-start lg:self-auto">
+            <div>
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total año <span id="lbl-anio-kpi">2025</span></span>
+              <span id="lbl-total-anio" class="text-lg font-bold text-brand-700 font-mono">821.722</span>
+              <span class="text-xs text-slate-500">uds.</span>
+            </div>
+            <div class="h-8 w-px bg-slate-200"></div>
+            <div>
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Slice NumPy</span>
+              <code id="lbl-slice-anio" class="text-xs font-mono font-semibold text-slate-700 bg-white border border-slate-200 px-2 py-0.5 rounded">ventas_4d[4, :, :, :]</code>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-slate-100" />
+
+        <!-- Filtros de días -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1">
+              2. Mostrar días:
+            </span>
+            <button type="button" data-rango="1-10" class="btn-rango px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-brand-600 text-white border-brand-600" onclick="aplicarRango(1, 10, this)">
+              Días 1–10
+            </button>
+            <button type="button" data-rango="1-30" class="btn-rango px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-white text-slate-700 border-slate-200 hover:bg-slate-50" onclick="aplicarRango(1, 30, this)">
+              Días 1–30
+            </button>
+            <button type="button" data-rango="1-100" class="btn-rango px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-white text-slate-700 border-slate-200 hover:bg-slate-50" onclick="aplicarRango(1, 100, this)">
+              Días 1–100
+            </button>
+            <button type="button" data-rango="1-365" class="btn-rango px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-white text-slate-700 border-slate-200 hover:bg-slate-50" onclick="aplicarRango(1, 365, this)">
+              Año completo (365)
+            </button>
+          </div>
+
+          <!-- Buscador por día exacto -->
+          <div class="flex items-center gap-2">
+            <label for="input-dia" class="text-xs font-semibold text-slate-600 whitespace-nowrap">Ir al día (1–365):</label>
+            <input
+              id="input-dia"
+              type="number"
+              min="1"
+              max="365"
+              placeholder="Ej: 150"
+              class="w-24 px-3 py-1.5 text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+            />
+            <button
+              type="button"
+              onclick="buscarDiaExacto()"
+              class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition-colors"
+            >
+              Filtrar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nota informativa de interacción -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+        <p class="text-xs text-slate-600 flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-brand-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span><strong>Haz clic en cualquier celda</strong> de la tabla para abrir el gráfico de barras con los 10 productos (P1–P10) y su código NumPy exacto.</span>
+        </p>
+        <span id="lbl-contador-filas" class="text-xs font-mono text-slate-500">Mostrando 10 de 365 filas</span>
+      </div>
+
+      <!-- Contenedor de Tabla CSV -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="csv-scroll overflow-x-auto max-h-[540px]">
+          <table class="min-w-full divide-y divide-slate-200 text-left border-collapse">
+            <thead class="bg-slate-100 sticky top-0 z-10">
+              <tr id="tabla-head">
+                <th class="px-3 py-3 text-xs font-bold text-slate-700 uppercase tracking-wider border-r border-slate-200 sticky left-0 bg-slate-100 z-20 whitespace-nowrap">
+                  Día
+                </th>
+                <!-- 9 columnas de provincias insertadas por JS -->
+              </tr>
+            </thead>
+            <tbody id="tabla-body" class="divide-y divide-slate-100 bg-white">
+              <!-- Filas generadas dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: GRÁFICO DE TOTALES POR PROVINCIA (2021–2025) -->
+    <section id="seccion-provincias" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Totales Acumulados por Provincia (2021–2025)</h2>
+            <p class="text-sm text-slate-500 mt-0.5">
+              Suma de los 5 años, 365 días y 10 productos por cada provincia (<code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">ventas_4d.sum(axis=(0, 1, 3))</code>).
+            </p>
+          </div>
+          <span class="text-xs font-mono font-semibold text-brand-700 bg-brand-50 border border-brand-100 px-3 py-1 rounded-full self-start sm:self-auto">
+            Suma total: 4.110.432 uds.
+          </span>
+        </div>
+
+        <!-- Gráfico de barras horizontales responsive -->
+        <div id="grafico-provincias" class="space-y-3.5">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+
+      <!-- Tarjeta de desglose anual real -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 mb-1">Totales Anuales (2021–2025)</h3>
+        <p class="text-xs text-slate-500 mb-4">
+          Resultado de <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">ventas_4d.sum(axis=(1, 2, 3))</code>
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="grid-totales-anuales">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 text-center text-xs text-slate-400">
+    Explorador interactivo del dataset simulado <span class="font-mono text-slate-500">ventas_4d</span> (semilla reproducible) · Separador CSV: <span class="font-mono">,</span> entre provincias y <span class="font-mono">;</span> entre productos P1–P10.
+  </footer>
+
+  <!-- Modal / Panel de inspección de celda -->
+  <div id="modal-celda" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="animate-modal bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <!-- Cabecera del modal -->
+      <div class="flex items-start justify-between p-5 border-b border-slate-100">
+        <div>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold uppercase tracking-wider bg-brand-50 text-brand-700 mb-1">
+            Inspección de celda
+          </span>
+          <h3 id="modal-titulo" class="text-xl font-bold text-slate-900">Ávila · Día 1 · 2025</h3>
+          <p class="text-xs text-slate-500 mt-0.5 font-mono" id="modal-csv-raw">9;19;41;45;23;9;33;32;6;45</p>
+        </div>
+        <button
+          type="button"
+          onclick="cerrarModal()"
+          class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+          aria-label="Cerrar panel"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo del modal -->
+      <div class="p-5 space-y-5">
+        <!-- Mini KPIs de la celda -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Suma total</span>
+            <span id="modal-suma" class="text-xl font-bold font-mono text-slate-900">262</span>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Media (P1–P10)</span>
+            <span id="modal-media" class="text-xl font-bold font-mono text-slate-900">26.2</span>
+          </div>
+          <div class="bg-brand-50 border border-brand-100 rounded-xl p-3">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-brand-700">Más vendido</span>
+            <span id="modal-top" class="text-xl font-bold font-mono text-brand-700">P4 (45)</span>
+          </div>
+        </div>
+
+        <!-- Gráfico de barras P1–P10 -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+            Desglose de unidades por producto (P1 a P10)
+          </h4>
+          <div id="modal-grafico-barras" class="h-48 flex items-end justify-between gap-2 pt-6 pb-1 px-2 bg-slate-50 rounded-xl border border-slate-200">
+            <!-- Barras generadas por JS -->
+          </div>
+        </div>
+
+        <!-- Código NumPy equivalente -->
+        <div class="bg-slate-900 text-slate-100 rounded-xl p-4 font-mono text-xs sm:text-sm overflow-x-auto">
+          <div class="flex items-center justify-between text-slate-400 text-[11px] mb-2">
+            <span>Código NumPy equivalente</span>
+            <button
+              type="button"
+              id="btn-copiar-codigo"
+              onclick="copiarCodigoNumPy()"
+              class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors"
+            >
+              Copiar
+            </button>
+          </div>
+          <pre id="modal-codigo-numpy" class="leading-relaxed">ventas_4d[4, 0, 0, :]</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lógica de datos e interactividad -->
+  <script>
+    // =========================================================================
+    // 1. CONSTANTES Y DATOS EXACTOS DEL DATASET
+    // =========================================================================
+    const ANIOS = [2021, 2022, 2023, 2024, 2025];
+    const TOTALES_ANIO = {
+      2021: 819907,
+      2022: 821593,
+      2023: 821215,
+      2024: 825995,
+      2025: 821722
+    };
+
+    const PROVINCIAS = [
+      "Ávila", "Burgos", "León", "Palencia", "Salamanca",
+      "Segovia", "Soria", "Valladolid", "Zamora"
+    ];
+
+    const TOTALES_PROVINCIA = [
+      { nombre: "Ávila", total: 456976 },
+      { nombre: "Burgos", total: 458002 },
+      { nombre: "León", total: 458855 },
+      { nombre: "Palencia", total: 455202 },
+      { nombre: "Salamanca", total: 456260 },
+      { nombre: "Segovia", total: 455399 },
+      { nombre: "Soria", total: 457622 },
+      { nombre: "Valladolid", total: 454863 },
+      { nombre: "Zamora", total: 457253 }
+    ];
+
+    // Muestras exactas proporcionadas para 2025 (días 1, 2 y 3 en Ávila, Burgos y León)
+    const CELDAS_FIJAS = {
+      "2025-1-0": [9, 19, 41, 45, 23, 9, 33, 32, 6, 45],
+      "2025-1-1": [48, 50, 27, 40, 1, 3, 0, 28, 22, 35],
+      "2025-1-2": [11, 15, 17, 34, 16, 46, 12, 32, 12, 25],
+      "2025-2-0": [22, 49, 35, 42, 13, 16, 23, 28, 29, 29],
+      "2025-2-1": [10, 44, 41, 27, 6, 21, 17, 30, 19, 49],
+      "2025-2-2": [31, 2, 13, 33, 8, 4, 26, 13, 1, 35],
+      "2025-3-0": [46, 14, 38, 21, 22, 14, 50, 22, 47, 50],
+      "2025-3-1": [9, 23, 3, 41, 18, 6, 11, 40, 4, 25],
+      "2025-3-2": [48, 18, 9, 29, 32, 17, 36, 41, 32, 40]
+    };
+
+    // Estado de la interfaz
+    let anioActual = 2025;
+    let diaInicio = 1;
+    let diaFin = 10;
+    let codigoActualNumPy = "";
+
+    // =========================================================================
+    // 2. GENERADOR PSEUDOALEATORIO CON SEMILLA FIJA (Mulberry32)
+    // Garantiza que cada celda (año, día, provincia) sea rápida y consistente
+    // =========================================================================
+    function obtenerProductosCelda(anio, dia, provIdx) {
+      const clave = `${anio}-${dia}-${provIdx}`;
+      if (CELDAS_FIJAS[clave]) {
+        return CELDAS_FIJAS[clave];
+      }
+
+      // Semilla determinista única para cada combinación (anio, dia, provIdx)
+      let semilla = (anio * 100003 + dia * 997 + provIdx * 131 + 42) >>> 0;
+      const productos = [];
+      for (let p = 0; p < 10; p++) {
+        semilla = (semilla + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(semilla ^ (semilla >>> 15), 1 | semilla);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        const rnd = ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        productos.push(Math.floor(rnd * 51)); // Enteros entre 0 y 50
+      }
+      return productos;
+    }
+
+    function formatearNumero(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    // =========================================================================
+    // 3. RENDERIZADO DE CONTROLES Y TABLA CSV
+    // =========================================================================
+    function inicializarSelectorAnios() {
+      const contenedor = document.getElementById("selector-anios");
+      contenedor.innerHTML = "";
+      ANIOS.forEach((anio) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = anio;
+        btn.dataset.anio = anio;
+        btn.className = obtenerClaseBotonAnio(anio === anioActual);
+        btn.addEventListener("click", () => seleccionarAnio(anio));
+        contenedor.appendChild(btn);
+      });
+    }
+
+    function obtenerClaseBotonAnio(activo) {
+      return activo
+        ? "px-3.5 py-1.5 rounded-lg text-sm font-bold bg-brand-600 text-white shadow-sm transition-all"
+        : "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all";
+    }
+
+    function seleccionarAnio(anio) {
+      anioActual = anio;
+      const anioIdx = ANIOS.indexOf(anio);
+      document.querySelectorAll("#selector-anios button").forEach((b) => {
+        b.className = obtenerClaseBotonAnio(Number(b.dataset.anio) === anio);
+      });
+      document.getElementById("lbl-anio-kpi").textContent = anio;
+      document.getElementById("lbl-total-anio").textContent = formatearNumero(TOTALES_ANIO[anio]);
+      document.getElementById("lbl-slice-anio").textContent = `ventas_4d[${anioIdx}, :, :, :]`;
+      renderizarTabla();
+    }
+
+    function inicializarCabeceraTabla() {
+      const headRow = document.getElementById("tabla-head");
+      PROVINCIAS.forEach((prov) => {
+        const th = document.createElement("th");
+        th.className = "px-3 py-3 text-xs font-bold text-slate-700 uppercase tracking-wider whitespace-nowrap border-r border-slate-200 last:border-r-0";
+        th.textContent = prov;
+        headRow.appendChild(th);
+      });
+    }
+
+    function aplicarRango(inicio, fin, btnActivo) {
+      diaInicio = inicio;
+      diaFin = fin;
+      document.getElementById("input-dia").value = "";
+      document.querySelectorAll(".btn-rango").forEach((b) => {
+        b.className = "btn-rango px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-white text-slate-700 border-slate-200 hover:bg-slate-50";
+      });
+      if (btnActivo) {
+        btnActivo.className = "btn-rango px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-brand-600 text-white border-brand-600";
+      }
+      renderizarTabla();
+    }
+
+    function buscarDiaExacto() {
+      const input = document.getElementById("input-dia");
+      const valor = parseInt(input.value, 10);
+      if (isNaN(valor) || valor < 1 || valor > 365) {
+        input.focus();
+        input.classList.add("ring-2", "ring-rose-500", "border-rose-500");
+        setTimeout(() => {
+          input.classList.remove("ring-2", "ring-rose-500", "border-rose-500");
+        }, 1200);
+        return;
+      }
+      diaInicio = valor;
+      diaFin = valor;
+      document.querySelectorAll(".btn-rango").forEach((b) => {
+        b.className = "btn-rango px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-white text-slate-700 border-slate-200 hover:bg-slate-50";
+      });
+      renderizarTabla();
+    }
+
+    function renderizarTabla() {
+      const tbody = document.getElementById("tabla-body");
+      const fragment = document.createDocumentFragment();
+      let totalFilas = 0;
+
+      for (let dia = diaInicio; dia <= diaFin; dia++) {
+        totalFilas++;
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-brand-50/40 transition-colors";
+
+        // Columna fija de Día
+        const tdDia = document.createElement("td");
+        tdDia.className = "px-3 py-2 text-xs font-mono font-bold text-slate-700 bg-slate-50/80 border-r border-slate-200 sticky left-0 z-10 whitespace-nowrap";
+        tdDia.textContent = `Día ${dia}`;
+        tr.appendChild(tdDia);
+
+        // 9 celdas de provincias con formato exacto p1;p2;...;p10
+        PROVINCIAS.forEach((prov, provIdx) => {
+          const productos = obtenerProductosCelda(anioActual, dia, provIdx);
+          const textoCsv = productos.join(";");
+          const td = document.createElement("td");
+          td.className = "px-3 py-2 text-[11px] font-mono text-slate-700 border-r border-slate-100 last:border-r-0 whitespace-nowrap cursor-pointer hover:bg-brand-100/70 hover:text-brand-900 transition-colors";
+          td.title = `Ver desglose de ${prov} · Día ${dia} · ${anioActual}`;
+          td.textContent = textoCsv;
+          td.addEventListener("click", () => abrirModalCelda(anioActual, dia, provIdx, productos));
+          tr.appendChild(td);
+        });
+
+        fragment.appendChild(tr);
+      }
+
+      tbody.innerHTML = "";
+      tbody.appendChild(fragment);
+
+      const lblContador = document.getElementById("lbl-contador-filas");
+      lblContador.textContent = totalFilas === 1
+        ? `Mostrando Día ${diaInicio} (1 de 365 filas)`
+        : `Mostrando ${totalFilas} de 365 filas (días ${diaInicio}–${diaFin})`;
+    }
+
+    // =========================================================================
+    // 4. MODAL DE INSPECCIÓN DE CELDA
+    // =========================================================================
+    function abrirModalCelda(anio, dia, provIdx, productos) {
+      const anioIdx = ANIOS.indexOf(anio);
+      const diaIdx = dia - 1;
+      const provNombre = PROVINCIAS[provIdx];
+
+      const suma = productos.reduce((acc, v) => acc + v, 0);
+      const media = (suma / productos.length).toFixed(1);
+      let maxVal = -1;
+      let maxIdx = 0;
+      productos.forEach((v, i) => {
+        if (v > maxVal) {
+          maxVal = v;
+          maxIdx = i;
+        }
+      });
+
+      document.getElementById("modal-titulo").textContent = `${provNombre} · Día ${dia} · ${anio}`;
+      document.getElementById("modal-csv-raw").textContent = productos.join(";");
+      document.getElementById("modal-suma").textContent = suma;
+      document.getElementById("modal-media").textContent = media;
+      document.getElementById("modal-top").textContent = `P${maxIdx + 1} (${maxVal})`;
+
+      // Código NumPy equivalente
+      codigoActualNumPy = `ventas_4d[${anioIdx}, ${diaIdx}, ${provIdx}, :]  # array([${productos.join(", ")}])`;
+      document.getElementById("modal-codigo-numpy").textContent = codigoActualNumPy;
+
+      // Gráfico de barras CSS para P1–P10
+      const contenedorBarras = document.getElementById("modal-grafico-barras");
+      contenedorBarras.innerHTML = "";
+      const escalaMax = Math.max(maxVal, 10);
+
+      productos.forEach((val, idx) => {
+        const esMax = idx === maxIdx;
+        const alturaPct = Math.max((val / escalaMax) * 100, 3);
+
+        const col = document.createElement("div");
+        col.className = "flex-1 flex flex-col items-center justify-end h-full";
+
+        const lblVal = document.createElement("span");
+        lblVal.className = `text-[10px] font-mono mb-1 ${esMax ? "font-bold text-brand-700" : "text-slate-500"}`;
+        lblVal.textContent = val;
+
+        const barra = document.createElement("div");
+        barra.className = `w-full max-w-[34px] rounded-t-md transition-all duration-300 ${esMax ? "bg-brand-600" : "bg-indigo-300 hover:bg-indigo-400"}`;
+        barra.style.height = `${alturaPct}%`;
+
+        const lblProd = document.createElement("span");
+        lblProd.className = `text-[10px] font-mono mt-1.5 ${esMax ? "font-bold text-brand-700" : "text-slate-600"}`;
+        lblProd.textContent = `P${idx + 1}`;
+
+        col.appendChild(lblVal);
+        col.appendChild(barra);
+        col.appendChild(lblProd);
+        contenedorBarras.appendChild(col);
+      });
+
+      const modal = document.getElementById("modal-celda");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function cerrarModal() {
+      const modal = document.getElementById("modal-celda");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function copiarCodigoNumPy() {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = codigoActualNumPy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      const btn = document.getElementById("btn-copiar-codigo");
+      btn.textContent = "¡Copiado!";
+      setTimeout(() => {
+        btn.textContent = "Copiar";
+      }, 1500);
+    }
+
+    // Cerrar modal haciendo clic fuera o con tecla Escape
+    document.getElementById("modal-celda").addEventListener("click", (e) => {
+      if (e.target.id === "modal-celda") cerrarModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") cerrarModal();
+    });
+    document.getElementById("input-dia").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") buscarDiaExacto();
+    });
+
+    // =========================================================================
+    // 5. SECCIÓN DE TOTALES POR PROVINCIA (2021–2025)
+    // =========================================================================
+    function renderizarGraficoProvincias() {
+      const contenedor = document.getElementById("grafico-provincias");
+      const ordenadas = [...TOTALES_PROVINCIA].sort((a, b) => b.total - a.total);
+      const maxTotal = ordenadas[0].total;
+      const minTotal = ordenadas[ordenadas.length - 1].total;
+
+      contenedor.innerHTML = "";
+      ordenadas.forEach((item, idx) => {
+        // Escala visual ajustada para apreciar las diferencias entre las 9 provincias
+        const pct = 62 + ((item.total - minTotal) / (maxTotal - minTotal)) * 38;
+        const esLider = idx === 0;
+
+        const fila = document.createElement("div");
+        fila.className = "grid grid-cols-12 items-center gap-3";
+
+        fila.innerHTML = `
+          <div class="col-span-3 sm:col-span-2 text-xs sm:text-sm font-semibold ${esLider ? "text-brand-700" : "text-slate-700"} truncate">
+            ${item.nombre}
+          </div>
+          <div class="col-span-6 sm:col-span-8 bg-slate-100 rounded-full h-7 overflow-hidden p-0.5">
+            <div
+              class="h-full rounded-full flex items-center justify-end pr-2.5 text-[11px] font-mono font-semibold text-white transition-all duration-500 ${esLider ? "bg-brand-600" : "bg-indigo-400"}"
+              style="width: ${pct.toFixed(1)}%"
+            >
+              ${esLider ? "1.º" : `${idx + 1}.º`}
+            </div>
+          </div>
+          <div class="col-span-3 sm:col-span-2 text-right font-mono text-xs sm:text-sm font-bold ${esLider ? "text-brand-700" : "text-slate-800"}">
+            ${formatearNumero(item.total)}
+          </div>
+        `;
+        contenedor.appendChild(fila);
+      });
+
+      // Tarjetas de totales anuales
+      const gridAnios = document.getElementById("grid-totales-anuales");
+      gridAnios.innerHTML = "";
+      ANIOS.forEach((anio) => {
+        const esMax = anio === 2024;
+        const card = document.createElement("div");
+        card.className = `rounded-xl p-3.5 border ${esMax ? "bg-brand-50 border-brand-200" : "bg-slate-50 border-slate-200"}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold ${esMax ? "text-brand-700" : "text-slate-600"}">${anio}</span>
+            ${esMax ? '<span class="text-[10px] font-semibold bg-brand-600 text-white px-1.5 py-0.5 rounded">Máx</span>' : ""}
+          </div>
+          <div class="mt-1.5 font-mono text-base font-bold text-slate-900">${formatearNumero(TOTALES_ANIO[anio])}</div>
+          <span class="text-[11px] text-slate-500">unidades</span>
+        `;
+        gridAnios.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 6. NAVEGACIÓN POR PESTAÑAS
+    // =========================================================================
+    function cambiarPestana(nombre) {
+      const secTabla = document.getElementById("seccion-tabla");
+      const secProv = document.getElementById("seccion-provincias");
+      const tabTabla = document.getElementById("tab-tabla");
+      const tabProv = document.getElementById("tab-provincias");
+
+      if (nombre === "tabla") {
+        secTabla.classList.remove("hidden");
+        secProv.classList.add("hidden");
+        tabTabla.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-brand-700 shadow-sm";
+        tabProv.className = "px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900";
+      } else {
+        secTabla.classList.add("hidden");
+        secProv.classList.remove("hidden");
+        tabProv.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-brand-700 shadow-sm";
+        tabTabla.className = "px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-slate-600 hover:text-slate-900";
+      }
+    }
+
+    // =========================================================================
+    // 7. ARRANQUE INICIAL
+    // =========================================================================
+    inicializarSelectorAnios();
+    inicializarCabeceraTabla();
+    renderizarTabla();
+    renderizarGraficoProvincias();
+  </script>
+</body>
+</html>
