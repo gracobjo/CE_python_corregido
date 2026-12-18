@@ -11,60 +11,83 @@ st.set_page_config(
     layout="wide",
 )
 
-# --- Constantes ---
-ANIOS = [2021, 2022, 2023, 2024, 2025]
-PROVINCIAS = [
-    "Ávila", "Burgos", "León", "Palencia", "Salamanca",
-    "Segovia", "Soria", "Valladolid", "Zamora",
-]
-NUM_DIAS = 365
-NUM_PRODUCTOS = 10
-PRODUCTOS = [f"P{i}" for i in range(1, NUM_PRODUCTOS + 1)]
-COLORES_ANIOS = {
-    2021: "#1d4ed8",
-    2022: "#10b981",
-    2023: "#f59e0b",
-    2024: "#8b5cf6",
-    2025: "#ec4899",
-}
-
-# --- Generación de datos en caché (no se recalcula en cada interacción) ---
+# --- Carga de datos desde CSV real ---
 @st.cache_data
-def cargar_matriz_4d():
-    rng = np.random.default_rng(seed=42)
-    return rng.integers(
-        low=0, high=51, size=(len(ANIOS), NUM_DIAS, len(PROVINCIAS), NUM_PRODUCTOS)
+def cargar_datos_desde_csv(archivo_o_ruta, top_n: int = 10):
+    df = pd.read_csv(archivo_o_ruta, encoding="utf-8")
+
+    # Asegurar columnas anio y dia si viene la columna fecha
+    if "fecha" in df.columns and ("anio" not in df.columns or "dia" not in df.columns):
+        df["fecha"] = pd.to_datetime(df["fecha"])
+        df["anio"] = df["fecha"].dt.year
+        df["dia"] = df["fecha"].dt.dayofyear
+
+    # Seleccionar los top_n productos con más ventas totales
+    top_productos = (
+        df.groupby("producto")["unidades"]
+        .sum()
+        .nlargest(top_n)
+        .index.tolist()
+    )
+    df = df[df["producto"].isin(top_productos)].copy()
+
+    # Definir ejes dinámicamente
+    anios = sorted(df["anio"].unique().tolist())
+    provincias = sorted(df["provincia"].unique().tolist())
+    dias = list(range(1, 366))  # 1..365
+
+    # Agregar y reindexar con MultiIndex para rellenar huecos con 0
+    df_agg = (
+        df.groupby(["anio", "dia", "provincia", "producto"], as_index=False)["unidades"]
+        .sum()
+    )
+    indice_completo = pd.MultiIndex.from_product(
+        [anios, dias, provincias, top_productos],
+        names=["anio", "dia", "provincia", "producto"],
+    )
+    serie_4d = (
+        df_agg.set_index(["anio", "dia", "provincia", "producto"])["unidades"]
+        .reindex(indice_completo, fill_value=0)
     )
 
-ventas_4d = cargar_matriz_4d()
+    ventas_4d = serie_4d.to_numpy().reshape(
+        len(anios), len(dias), len(provincias), len(top_productos)
+    )
+    return ventas_4d, anios, dias, provincias, top_productos
 
-# --- Barra lateral: Filtros interactivos ---
+
+# --- Barra lateral: Carga de archivo y filtros ---
+st.sidebar.header("📂 Fuente de datos")
+archivo_subido = st.sidebar.file_uploader(
+    "Sube tu CSV (opcional)", type=["csv"],
+    help="Si no subes ninguno, se usará 'ventas_cyl_completas.csv'."
+)
+fuente = archivo_subido if archivo_subido is not None else "ventas_cyl_completas.csv"
+
+try:
+    ventas_4d, ANIOS, DIAS, PROVINCIAS, PRODUCTOS = cargar_datos_desde_csv(fuente, top_n=10)
+except FileNotFoundError:
+    st.error("No se encontró 'ventas_cyl_completas.csv'. Sube un CSV en la barra lateral o colócalo en la misma carpeta.")
+    st.stop()
+
+NUM_DIAS = len(DIAS)
+paleta = ["#1d4ed8", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899", "#06b6d4", "#ef4444"]
+COLORES_ANIOS = {anio: paleta[i % len(paleta)] for i, anio in enumerate(ANIOS)}
+
 st.sidebar.header("🎛️ Filtros de exploración")
 
-sel_anios = st.sidebar.multiselect(
-    "Dim 1 · Años", options=ANIOS, default=ANIOS
-)
-rango_dias = st.sidebar.slider(
-    "Dim 2 · Rango de días del año", min_value=1, max_value=NUM_DIAS, value=(1, NUM_DIAS)
-)
-ventana_mm = st.sidebar.slider(
-    "Suavizado (media móvil en días)", min_value=1, max_value=30, value=14
-)
-sel_provincias = st.sidebar.multiselect(
-    "Dim 3 · Provincias", options=PROVINCIAS, default=PROVINCIAS
-)
-sel_productos = st.sidebar.multiselect(
-    "Dim 4 · Productos", options=PRODUCTOS, default=PRODUCTOS
-)
+sel_anios = st.sidebar.multiselect("Dim 1 · Años", options=ANIOS, default=ANIOS)
+rango_dias = st.sidebar.slider("Dim 2 · Rango de días del año", min_value=1, max_value=NUM_DIAS, value=(1, NUM_DIAS))
+ventana_mm = st.sidebar.slider("Suavizado (media móvil en días)", min_value=1, max_value=30, value=14)
+sel_provincias = st.sidebar.multiselect("Dim 3 · Provincias", options=PROVINCIAS, default=PROVINCIAS)
+sel_productos = st.sidebar.multiselect("Dim 4 · Productos (Top 10)", options=PRODUCTOS, default=PRODUCTOS)
 
-# Validación rápida para evitar filtros vacíos
 if not sel_anios or not sel_provincias or not sel_productos:
     st.warning("Selecciona al menos un año, una provincia y un producto en la barra lateral.")
     st.stop()
 
 # --- Recorte dinámico (slicing) de la matriz 4D ---
 idx_anios = [ANIOS.index(a) for a in sel_anios]
-idx_dias = slice(rango_dias[0] - 1, rango_dias[1])
 idx_prov = [PROVINCIAS.index(p) for p in sel_provincias]
 idx_prod = [PRODUCTOS.index(p) for p in sel_productos]
 
@@ -160,7 +183,7 @@ with c4:
         y="Unidades",
         color="Producto",
         text_auto=",",
-        title="DIM 4 · Productos",
+        title="DIM 4 · Productos (Top 10)",
     )
     fig4.update_layout(showlegend=False, height=360, margin=dict(t=45, b=20, l=20, r=20))
     st.plotly_chart(fig4, use_container_width=True)
@@ -191,7 +214,7 @@ with c6:
         text_auto=".1f",
         color_continuous_scale="Blues",
         aspect="auto",
-        title="VISTA INTEGRADA (4D) · Años × Provincias (suma diaria promedio de los productos seleccionados)",
+        title="VISTA INTEGRADA (4D) · Años × Provincias (suma diaria promedio)",
     )
     fig6.update_layout(height=280, margin=dict(t=45, b=20, l=20, r=20))
     st.plotly_chart(fig6, use_container_width=True)
