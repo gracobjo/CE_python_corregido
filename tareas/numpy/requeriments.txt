@@ -1,0 +1,7 @@
+numpy
+pandas
+matplotlib
+seaborn
+plotly
+openpyxl
+nbformat>=4.2.0
