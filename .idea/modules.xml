@@ -4,6 +4,7 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/CE_Phyton_Corregido.iml" filepath="$PROJECT_DIR$/.idea/CE_Phyton_Corregido.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/ce-python.iml" filepath="$PROJECT_DIR$/.idea/ce-python.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/movebank-migracion.iml" filepath="$PROJECT_DIR$/.idea/movebank-migracion.iml" />
     </modules>
   </component>
 </project>

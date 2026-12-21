@@ -2,5 +2,7 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/tareas/biblioteca" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/tareas/tarea1/poo_animales" vcs="Git" />
   </component>
 </project>
